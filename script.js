@@ -98,6 +98,7 @@ const projetos = [
     imagens: [
       'imagens/projetos/cosmo/fotos-capa.jpg',
       { comparar: ['imagens/projetos/cosmo/comparar-antes.jpg', 'imagens/projetos/cosmo/comparar-depois.jpg'] },
+      { src: 'imagens/projetos/cosmo/video-grade-frases.mp4', largura: 70 },
       { par: ['imagens/projetos/cosmo/fotos-03.jpg', 'imagens/projetos/cosmo/fotos-04.jpg', 'imagens/projetos/cosmo/fotos-negroni.jpg'], largura: 100 },  // as 3 receitas
       { src: 'imagens/projetos/cosmo/fotos-07.jpg', largura: 80 },
       { src: 'imagens/projetos/cosmo/video-drinks-loop.mp4', largura: 50 },
