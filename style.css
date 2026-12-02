@@ -1218,7 +1218,8 @@ body:has(#projeto-expandido.ativa) #rodape {
 }
 
 /* ── CONTATO ──
-   Página rosa com um cartão escuro de cantos arredondados; a mensagem é uma frase com lacunas. */
+   Página rosa com um cartão de cantos arredondados no meio (branco no modo claro,
+   escuro no modo noturno); a mensagem é uma frase com lacunas. */
 body:has(#contato.ativa) { background-color: #FF568D; }
 
 #contato.ativa {
@@ -1227,18 +1228,32 @@ body:has(#contato.ativa) { background-color: #FF568D; }
 }
 
 .contato-cartao {
-  --frase: clamp(26px, 3.6vw, 54px);
+  --frase: clamp(18px, 1.75vw, 28px);
+  --texto: #222;
+  --apagado: #8a8a8a;
+  --linha: #d4d4d4;
+  --exemplo: #e7a3bb;
+  --campo: #f4f4f4;
   margin: auto;
-  width: min(1100px, 100%);
-  padding: clamp(32px, 6vw, 88px) clamp(24px, 6vw, 96px) clamp(32px, 5vw, 72px);
-  background: #141414;
+  width: min(41vw, 680px);
+  padding: clamp(28px, 3vw, 48px);
+  background: #fff;
   border-radius: 10px;  /* mesmos cantos das imagens dos projetos */
-  color: #fff;
+  color: var(--texto);
+}
+
+body.escuro .contato-cartao {
+  --texto: #fff;
+  --apagado: #9a9a9a;
+  --linha: #4a4a4a;
+  --exemplo: #7a3a52;
+  --campo: #1d1d1d;
+  background: #141414;
 }
 
 .contato-frase {
   font-size: var(--frase);
-  line-height: 1.55;
+  line-height: 1.6;
   letter-spacing: -0.01em;
 }
 
@@ -1251,21 +1266,21 @@ body:has(#contato.ativa) { background-color: #FF568D; }
 
 .lacuna {
   max-width: 100%;
-  padding: 0 8px;
-  margin: 0 4px;
+  padding: 0 6px;
+  margin: 0 3px;
   color: #FF568D;
   background: none;
   border: none;
-  border-bottom: 2px solid #4a4a4a;
+  border-bottom: 2px solid var(--linha);
   border-radius: 0;
   outline: none;
   vertical-align: baseline;
   transition: border-color 0.2s ease;
 }
 
-.lacuna::placeholder { color: #7a3a52; opacity: 1; }
+.lacuna::placeholder { color: var(--exemplo); opacity: 1; }
 .lacuna:focus { border-bottom-color: #FF568D; }
-.lacuna.faltando { border-bottom-color: #ffb3c9; }
+.lacuna.faltando { border-bottom-color: #FF568D; border-bottom-style: dashed; }
 
 /* medidor invisível que calcula a largura de cada lacuna */
 .lacuna-medidor {
@@ -1284,19 +1299,16 @@ body:has(#contato.ativa) { background-color: #FF568D; }
   -webkit-appearance: none;
   appearance: none;
   cursor: pointer;
-  padding-right: 36px;
+  padding-right: 28px;
 }
-
-.lacuna-select select:invalid,
-.lacuna-select select option[value=""] { color: #7a3a52; }
 
 .lacuna-select::after {
   content: '';
   position: absolute;
-  right: 16px;
+  right: 12px;
   top: 50%;
-  width: 10px;
-  height: 10px;
+  width: 7px;
+  height: 7px;
   border-right: 2px solid #FF568D;
   border-bottom: 2px solid #FF568D;
   transform: translateY(-70%) rotate(45deg);
@@ -1307,81 +1319,86 @@ body:has(#contato.ativa) { background-color: #FF568D; }
 
 .contato-mais {
   display: block;
-  margin-top: 32px;
+  margin-top: 22px;
   padding: 0;
   font: inherit;
-  font-size: 16px;
+  font-size: 14px;
   text-align: left;
-  color: #9a9a9a;
+  color: var(--apagado);
   background: none;
   border: none;
   cursor: pointer;
   transition: color 0.15s ease;
 }
 
-.contato-mais:hover { color: #fff; }
+.contato-mais:hover { color: var(--texto); }
 
 .contato-detalhes {
   display: block;
   width: 100%;
-  margin-top: 32px;
-  padding: 14px 16px;
+  margin-top: 22px;
+  padding: 12px 14px;
   font: inherit;
-  font-size: 18px;
-  color: #fff;
-  background: #1d1d1d;
-  border: 2px solid #333;
+  font-size: 15px;
+  color: var(--texto);
+  background: var(--campo);
+  border: 2px solid var(--linha);
   border-radius: 10px;
   outline: none;
   resize: vertical;
 }
 
 .contato-detalhes:focus { border-color: #FF568D; }
+.contato-detalhes::placeholder { color: var(--apagado); }
 .contato-detalhes[hidden],
 .contato-mais[hidden] { display: none; }
-.contato-detalhes::placeholder { color: #777; }
 
 .contato-rodape {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 20px;
-  margin-top: 40px;
+  gap: 16px;
+  margin-top: 28px;
 }
 
 .contato-enviar {
-  padding: 16px 36px;
+  padding: 11px 24px;
   font: inherit;
-  font-size: 17px;
+  font-size: 13px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: #fff;
+  color: var(--texto);
   background: none;
   border: 2px solid #FF568D;
   border-radius: 999px;
   cursor: pointer;
-  transition: background 0.2s ease;
+  transition: background 0.2s ease, color 0.2s ease;
 }
 
-.contato-enviar:hover { background: #FF568D; }
+.contato-enviar:hover { background: #FF568D; color: #fff; }
 
 .contato-aviso {
-  font-size: 15px;
-  color: #ffb3c9;
+  font-size: 13px;
+  color: #FF568D;
 }
 
 .contato-direto {
-  margin-top: 40px;
-  font-size: 15px;
-  color: #9a9a9a;
+  margin-top: 24px;
+  font-size: 13px;
+  color: var(--apagado);
 }
 
-.contato-direto a { color: #fff; }
+.contato-direto a { color: var(--texto); }
 .contato-direto a:hover { color: #FF568D; }
+
+/* telas menores: o cartão ganha mais largura para a frase caber */
+@media (max-width: 1100px) {
+  .contato-cartao { width: min(560px, 100%); --frase: 22px; }
+}
 
 @media (max-width: 600px) {
   #contato.ativa { padding: 80px 16px 40px; }
-  .contato-cartao { --frase: 22px; }
+  .contato-cartao { --frase: 20px; }
   .lacuna { padding: 0 4px; margin: 0 2px; }
 }
 

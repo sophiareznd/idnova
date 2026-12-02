@@ -1008,6 +1008,8 @@ function ajustarLacuna(el) {
 function ajustarLacunas() {
   document.querySelectorAll('#contato .lacuna').forEach(ajustarLacuna);
 }
+// o tamanho da letra muda com a largura da janela, então a largura das lacunas também
+addEventListener('resize', () => { if (document.getElementById('contato').classList.contains('ativa')) ajustarLacunas(); });
 
 (function () {
   const form = document.getElementById('contato-form');
