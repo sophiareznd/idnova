@@ -873,6 +873,30 @@ body:has(#projeto-expandido.ativa) #rodape {
   border-radius: 0;
 }
 
+/* imagens com uma legenda curta à direita (ex.: selo do Me Contaram) */
+.exp-com-legenda {
+  display: flex;
+  align-items: flex-end;
+  gap: 24px;
+}
+
+.exp-com-legenda .exp-linha {
+  flex: none;
+}
+
+.exp-legenda {
+  max-width: 220px;
+  font-size: 15px;
+  line-height: 1.4;
+  color: #8a8a8a;
+}
+
+body.escuro .exp-legenda { color: #9a9a9a; }
+
+@media (max-width: 768px) {
+  .exp-com-legenda { flex-direction: column; align-items: flex-start; gap: 10px; }
+}
+
 .exp-olho {
   max-width: 75%;
   margin: 24px 0;

@@ -209,7 +209,7 @@ const projetos = [
       'imagens/projetos/mecontaram/mc-08.jpg',
       'imagens/projetos/mecontaram/mc-09.jpg',
       { src: 'imagens/projetos/mecontaram/mc-10.jpg', largura: 50 },
-      { src: 'imagens/projetos/mecontaram/mc-11.jpg', largura: 30 },
+      { par: ['imagens/projetos/mecontaram/mc-11.jpg', 'imagens/projetos/mecontaram/mc-11-2.jpg'], largura: 60, legenda: 'Selo de loja verificada pelo Me Contaram', legenda_en: 'Seal for stores verified by Me Contaram' },
       { sequencia: ['imagens/projetos/mecontaram/mc-12.mp4', 'imagens/projetos/mecontaram/mc-13.mp4'] }  // lado a lado; o segundo só toca depois do primeiro
     ]
   },
@@ -580,6 +580,7 @@ function renderizarExpandido() {
     }
     // { sequencia: [a, b] } = vídeos lado a lado que tocam um depois do outro
     const sequencia = item.sequencia;
+    const legenda = en && item.legenda_en ? item.legenda_en : item.legenda;  // texto ao lado das imagens
     if (sequencia) item = { par: sequencia, largura: 100 };
     if (item.testador) {  // { testador: true } = campo para escrever com a fonte Cosmo
       container.appendChild(criarTestador(en));
@@ -643,6 +644,17 @@ function renderizarExpandido() {
       linha.appendChild(img);
     });
     if (sequencia) encadearVideos([...linha.querySelectorAll('video')]);
+    if (legenda) {
+      // { ..., legenda } = as imagens com um texto curto à direita, alinhado embaixo
+      const bloco = document.createElement('div');
+      bloco.className = 'exp-com-legenda';
+      const texto = document.createElement('p');
+      texto.className = 'exp-legenda';
+      texto.textContent = legenda;
+      bloco.append(linha, texto);
+      container.appendChild(bloco);
+      return;
+    }
     container.appendChild(linha);
   });
 
