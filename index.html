@@ -11,9 +11,7 @@
   <script src="https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/page-flip.browser.js"></script>
 </head>
 <body>
-  <!-- MODO NOTURNO escondido por enquanto: este script aplicava o modo salvo; para voltar, tire o comentário
   <script>try { if (localStorage.getItem('modo') === 'escuro') document.body.classList.add('escuro'); } catch (e) {}</script>
-  -->
 
   <!-- NAVIGATION -->
   <nav>
@@ -25,12 +23,10 @@
       <li><a href="/sobre" data-pagina="sobre" data-pt="Sobre mim" data-en="About">Sobre mim</a></li>
       <li><a href="mailto:sophiarp13@gmail.com" data-pt="Contato" data-en="Contact">Contato</a></li>
       <li><a href="#" onclick="alternarIdioma()">ENG</a></li>
-      <!-- MODO NOTURNO escondido por enquanto (pedido da Sophia); para voltar, é só tirar este comentário
       <li><button class="modo-btn" id="modo-btn" onclick="alternarModo()" aria-label="Modo noturno" title="Modo noturno">
         <svg class="icone-lua" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z"/></svg>
         <svg class="icone-sol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1"/></svg>
       </button></li>
-      -->
     </ul>
   </nav>
 
@@ -173,6 +169,6 @@
     <span class="lightbox-contador" id="lightbox-contador"></span>
   </div>
 
-  <script src="script.js?v=137"></script>
+  <script src="script.js?v=138"></script>
 </body>
 </html>
