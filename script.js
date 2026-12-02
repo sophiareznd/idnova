@@ -198,13 +198,13 @@ const projetos = [
       'imagens/projetos/mecontaram/mc-02.jpg',
       { src: 'imagens/projetos/mecontaram/mc-03.mp4', largura: 40 },
       { par: ['imagens/projetos/mecontaram/mc-04.jpg', 'imagens/projetos/mecontaram/mc-04-2.jpg'], largura: 100 },
-      'imagens/projetos/mecontaram/mc-05.mp4',
-      'imagens/projetos/mecontaram/mc-06.jpg',
-      { src: 'imagens/projetos/mecontaram/mc-07.jpg', largura: 60 },
+      { src: 'imagens/projetos/mecontaram/mc-05.mp4', largura: 70 },
+      { src: 'imagens/projetos/mecontaram/mc-06.jpg', largura: 60 },
+      { src: 'imagens/projetos/mecontaram/mc-07.jpg', largura: 50 },
       'imagens/projetos/mecontaram/mc-08.jpg',
       'imagens/projetos/mecontaram/mc-09.jpg',
-      'imagens/projetos/mecontaram/mc-10.jpg',
-      'imagens/projetos/mecontaram/mc-11.jpg',
+      { src: 'imagens/projetos/mecontaram/mc-10.jpg', largura: 50 },
+      { src: 'imagens/projetos/mecontaram/mc-11.jpg', largura: 30 },
       { sequencia: ['imagens/projetos/mecontaram/mc-12.mp4', 'imagens/projetos/mecontaram/mc-13.mp4'] }  // lado a lado; o segundo só toca depois do primeiro
     ]
   },
@@ -218,6 +218,7 @@ const projetos = [
       { pt: 'Ano', en: 'Year', valor: '2026' },
       { pt: 'Instituição', en: 'School', valor: 'ESPM São Paulo' },
       { pt: 'Orientação', en: 'Advisor', valor: 'Danilo Cid' },
+      { pt: 'Reconhecimento', en: 'Recognition', valor: 'Mostra Estudantil ESPM', valor_en: 'ESPM Student Exhibition' },
       { pt: 'Créditos', en: 'Credits', valor: 'Ana Beatriz Gomes<br>Beatriz Sin<br>Dara Mielnik<br>Fernanda Casagrande<br>Gabriela Nacif<br>Juliana Nakashima<br>Sophia Rezende' }
     ],
     areas: 'Web design, design de experiência, design de informação',
@@ -226,9 +227,9 @@ const projetos = [
     descricao_en: 'Sinapse is a website about São Paulo through the five senses. The project stems from the excess of stimuli the city produces and proposes a navigation that invites reflection on everything we feel while existing within it.<br><br>More than a website about SP, it is an experience that uses the structure of the digital medium itself to question how we perceive the urban space around us.<br><br>Check it out!<br><a href="https://sinapse-gdwu.vercel.app/" target="_blank" style="color:#0e1ae8;text-decoration:none;">https://sinapse-gdwu.vercel.app/</a>',
     imagens: [
       'imagens/projetos/sinapse/foto-01.jpg',
-      'imagens/projetos/sinapse/foto-banca.jpg',
+      { src: 'imagens/projetos/sinapse/foto-banca.jpg', largura: 50 },
       { src: 'imagens/projetos/sinapse/video-mistura.mp4', largura: 66.67 },
-      'imagens/projetos/sinapse/foto-cartazes-sombra.jpg',
+      { src: 'imagens/projetos/sinapse/foto-cartazes-sombra.jpg', largura: 50 },
       'imagens/projetos/sinapse/foto-metro.jpg',
       { src: 'imagens/projetos/sinapse/video-parede.mp4', largura: 35 },
       'imagens/projetos/sinapse/video-site.mp4'
