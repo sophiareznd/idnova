@@ -16,9 +16,10 @@ window.addEventListener('scroll', () => {
 // HOME: imagens da pasta Capas_Home empilhadas na tela inteira. Quem abre o site vê a primeira;
 // mexer o mouse para a direita e para baixo vai avançando pelas imagens, em ordem,
 // até a última no canto de baixo à direita. No celular, arrastar o dedo faz o mesmo.
-const HOME_IMAGENS = [1, 2, 3, 4, 5, 6, 7].map(n => `imagens/home/home-${n}.jpg?v=2`);
-// cor do S e do menu em cada imagem (a 2 é o amarelo dos + da revista na foto)
-const HOME_CORES = ['#111111', '#E6D934', '#FF3600', '#E53030', '#B7D159', '#FF9843', '#E51381'];
+const HOME_IMAGENS = [1, 2, 3, 4, 5, 6, 7, 8, 9].map(n => `imagens/home/home-${n}.jpg?v=3`);
+// cor do S e do menu em cada imagem: 1 amarela, 2 revista, 3 metrô, 4 KitKat, 5 REBOT,
+// 6 AMA, 7 Emilie, 8 Me Contaram, 9 Cosmo
+const HOME_CORES = ['#111111', '#E6D934', '#FF3600', '#E53030', '#E0261B', '#B7D159', '#FF9843', '#C3A6FF', '#E51381'];
 const NAV_COR_PADRAO = '#FF568D';
 
 function corDoMenu(cor) {
@@ -26,6 +27,8 @@ function corDoMenu(cor) {
 }
 let homeEls = [];
 let homeAtual = 0;
+let homeMouseInicio = null;     // onde o mouse estava quando a home apareceu
+let homeMouseLiberado = false;  // vira true quando a pessoa mexe o mouse
 
 function iniciarHome() {
   const cena = document.getElementById('home-imagens');
@@ -41,6 +44,14 @@ function iniciarHome() {
     });
     const mover = (x, y) => {
       if (!document.getElementById('home').classList.contains('ativa')) return;
+      // a home sempre abre na primeira imagem (a amarela), não importa onde o mouse esteja;
+      // só troca depois que a pessoa mexer o mouse de verdade (o navegador às vezes manda
+      // um "movimento" sozinho quando a página carrega, com o mouse parado)
+      if (!homeMouseLiberado) {
+        if (!homeMouseInicio) { homeMouseInicio = { x, y }; return; }
+        if (Math.hypot(x - homeMouseInicio.x, y - homeMouseInicio.y) < 12) return;
+        homeMouseLiberado = true;
+      }
       const progresso = (x / window.innerWidth + y / window.innerHeight) / 2; // 0 = canto de cima à esquerda, 1 = canto de baixo à direita
       mostrarImagemHome(Math.floor(progresso * HOME_IMAGENS.length));
     };
@@ -48,6 +59,8 @@ function iniciarHome() {
     cena.addEventListener('touchmove', e => { const t = e.touches[0]; mover(t.clientX, t.clientY); }, { passive: true });
   }
   mostrarImagemHome(0); // toda vez que a home aparece, começa pela primeira
+  homeMouseInicio = null;
+  homeMouseLiberado = false;
   corDoMenu(HOME_CORES[homeAtual]);
 }
 
@@ -169,26 +182,29 @@ const projetos = [
     ]
   },
   {
-    id: 'ama',
-    titulo: 'AMA',
-    ano: '2024',
-    subtitulo: 'Nova identidade visual para uma associação de apoio a pessoas autistas',
-    subtitulo_en: 'A new visual identity for an association supporting autistic people',
-    meta: [
-      { pt: 'Ano', en: 'Year', valor: '2024' },
-      { pt: 'Instituição', en: 'School', valor: 'ESPM São Paulo' },
-      { pt: 'Orientação', en: 'Advisor', valor: 'Leopoldo Leal' },
-      { pt: 'Créditos', en: 'Credits', valor: 'Ana Beatriz Gomes<br>Bárbara Luiza Troncoso<br>Beatriz Sin<br>Fernanda Casagrande<br>Sophia Rezende<br>Sue Elizabeth' }
-    ],
-    areas: 'Branding, identidade visual, design social',
-    areas_en: 'Branding, visual identity, social design',
-    descricao: 'A AMA (Associação de Amigos do Autista) é uma entidade sem fins lucrativos criada por um grupo de pais para oferecer apoio e acolhimento a famílias de pessoas autistas. O projeto foi uma reformulação da identidade visual existente, com foco em sensibilidade e humanidade.<br><br>A partir do conceito de peças que se conectam, o sistema gráfico representa a diversidade dentro do espectro e a construção coletiva do cuidado: diferentes formas, diferentes ritmos, diferentes necessidades.',
-    descricao_en: 'AMA (Friends of the Autistic Association) is a non-profit organization founded by a group of parents to provide support and care to families of autistic individuals. The project was a redesign of the existing visual identity, focused on sensitivity and humanity.<br><br>From the concept of pieces that connect, the graphic system represents diversity within the spectrum and the collective construction of care: different shapes, different rhythms, different needs.',
+    id: 'mecontaram',
+    titulo: 'Me Contaram',
+    ano: '2025',
+    subtitulo: 'Serviço de avaliações de acessibilidade feito para pessoas com deficiência visual',
+    subtitulo_en: 'An accessibility review service designed for visually impaired people',
+    meta: [],
+    areas: 'Design de serviços, inovação social, design de identidade, UX/UI',
+    areas_en: 'Service design, social innovation, identity design, UX/UI',
+    descricao: 'Para uma pessoa com deficiência visual, sair para comer ou fazer compras começa com uma dúvida: o lugar vai ser acessível? Hoje essa informação quase não existe. Ela só aparece quando a pessoa já está lá dentro, diante de um cardápio impresso em letra pequena, de uma maquininha sem som ou de um banheiro sem placa em braille. Quase sempre alguém ajuda na hora, o problema parece resolvido e o estabelecimento nunca fica sabendo. A próxima pessoa encontra a mesma barreira.<br><br>Mapeamos o ecossistema do problema, da pessoa com deficiência visual até os garçons, os donos dos lugares, os apps de avaliação, as leis e a fiscalização. Para cada ator, comparamos o que ele diz querer com o que faz na prática. Também desenhamos a jornada de hoje do Lucas, nossa persona, um jovem de 22 anos com baixa visão. Conferir a conta, pagar e achar o banheiro apareceram como os momentos em que ele mais perde autonomia.<br><br>O Me Contaram é um serviço com dois lados.<br><br>Para quem tem deficiência visual, é um app que funciona por voz. A pessoa fala o nome do lugar, ouve as avaliações de acessibilidade de quem já esteve lá e, depois da visita, conta como foi em 7 passos.<br><br>Para os estabelecimentos, é um painel na web. O dono ouve o que contaram sobre o lugar, responde, assume prazos para melhorar, monta um cardápio acessível e pode contratar uma consultoria. Quem mantém tudo em dia recebe o selo Me Contaram Verificado, com adesivo em relevo para a vitrine.<br><br>Assim, a experiência de uma pessoa deixa de ficar só com ela e passa a melhorar o lugar para quem vem depois.<br><br>O nome vem de como a informação circula entre as pessoas com deficiência visual: alguém me contou. O logo existe em duas versões independentes, uma em braille real e outra escrita. O roxo foi escolhido por ser a cor do Purple Light Up Day, data que dá visibilidade às pessoas com deficiência. Toda a tipografia usa a Atkinson Hyperlegible, criada pelo Braille Institute para baixa visão, com letras parecidas bem diferenciadas, como I, l e 1.<br><br>O app foi desenhado para quem não enxerga a tela inteira de uma vez. Qualquer ação se resolve com até 4 comandos de voz, nenhuma tela fica a mais de 2 níveis do início, o microfone está sempre no mesmo lugar e toda tela tem um botão que lê o conteúdo em voz alta.<br><br>Fizemos protótipos navegáveis do app e do painel web, com vídeos que mostram o serviço do ponto de vista do Lucas e da Keiko, dona de um restaurante. Para medir se o serviço funciona, definimos 3 métricas: quantas pessoas conseguem ser atendidas sem pedir ajuda, quantos estabelecimentos conquistam o selo e quantos respondem às avaliações dentro do prazo.',
+    descricao_en: 'For a visually impaired person, going out to eat or shop starts with a question: will the place be accessible? Today that information barely exists. It only shows up once the person is already inside, facing a menu printed in small type, a card machine with no sound or a restroom with no braille sign. Someone almost always helps on the spot, the problem seems solved and the business never finds out. The next person runs into the same barrier.<br><br>We mapped the problem\'s ecosystem, from the visually impaired person to waiters, business owners, review apps, laws and inspection. For each actor, we compared what they say they want with what they actually do. We also drew the current journey of Lucas, our persona, a 22-year-old with low vision. Checking the bill, paying and finding the restroom stood out as the moments when he loses the most autonomy.<br><br>Me Contaram ("someone told me") is a two-sided service.<br><br>For people with visual impairments, it is a voice-driven app. The person says the name of the place, listens to accessibility reviews from people who have been there and, after the visit, tells how it went in 7 steps.<br><br>For businesses, it is a web dashboard. The owner listens to what people said about the place, replies, commits to deadlines for improvements, builds an accessible menu and can hire a consultancy. Those who keep everything up to date receive the Me Contaram Verified seal, with a raised sticker for the shop window.<br><br>This way, one person\'s experience no longer stays with them alone and starts improving the place for whoever comes next.<br><br>The name comes from how information spreads among visually impaired people: someone told me. The logo exists in two independent versions, one in real braille and one written. Purple was chosen because it is the color of Purple Light Up Day, a date that gives visibility to people with disabilities. All typography uses Atkinson Hyperlegible, created by the Braille Institute for low vision, with similar letters clearly distinguished, such as I, l and 1.<br><br>The app was designed for people who can\'t see the whole screen at once. Any action takes at most 4 voice commands, no screen is more than 2 levels from the start, the microphone is always in the same place and every screen has a button that reads its content aloud.<br><br>We built navigable prototypes of the app and the web dashboard, with videos that show the service from the point of view of Lucas and Keiko, a restaurant owner. To measure whether the service works, we defined 3 metrics: how many people can be served without asking for help, how many businesses earn the seal and how many reply to reviews on time.',
     imagens: [
-      'imagens/projetos/ama/fotos-01.jpg',
-      'imagens/projetos/ama/fotos-02.jpg',
-      'imagens/projetos/ama/fotos-03.jpg',
-      'imagens/projetos/ama/fotos-04.jpg'
+      'imagens/projetos/mecontaram/mc-01.mp4',
+      'imagens/projetos/mecontaram/mc-02.jpg',
+      { src: 'imagens/projetos/mecontaram/mc-03.mp4', largura: 40 },
+      { par: ['imagens/projetos/mecontaram/mc-04.jpg', 'imagens/projetos/mecontaram/mc-04-2.jpg'], largura: 100 },
+      'imagens/projetos/mecontaram/mc-05.mp4',
+      'imagens/projetos/mecontaram/mc-06.jpg',
+      { src: 'imagens/projetos/mecontaram/mc-07.jpg', largura: 60 },
+      'imagens/projetos/mecontaram/mc-08.jpg',
+      'imagens/projetos/mecontaram/mc-09.jpg',
+      'imagens/projetos/mecontaram/mc-10.jpg',
+      'imagens/projetos/mecontaram/mc-11.jpg',
+      { sequencia: ['imagens/projetos/mecontaram/mc-12.mp4', 'imagens/projetos/mecontaram/mc-13.mp4'] }  // lado a lado; o segundo só toca depois do primeiro
     ]
   },
   {
@@ -309,6 +325,29 @@ const projetos = [
       'imagens/projetos/seposicione/fotos-03.jpg',
       'imagens/projetos/seposicione/fotos-04.jpg'
     ]
+  },
+  {
+    id: 'ama',
+    titulo: 'AMA',
+    ano: '2024',
+    subtitulo: 'Nova identidade visual para uma associação de apoio a pessoas autistas',
+    subtitulo_en: 'A new visual identity for an association supporting autistic people',
+    meta: [
+      { pt: 'Ano', en: 'Year', valor: '2024' },
+      { pt: 'Instituição', en: 'School', valor: 'ESPM São Paulo' },
+      { pt: 'Orientação', en: 'Advisor', valor: 'Leopoldo Leal' },
+      { pt: 'Créditos', en: 'Credits', valor: 'Ana Beatriz Gomes<br>Bárbara Luiza Troncoso<br>Beatriz Sin<br>Fernanda Casagrande<br>Sophia Rezende<br>Sue Elizabeth' }
+    ],
+    areas: 'Branding, identidade visual, design social',
+    areas_en: 'Branding, visual identity, social design',
+    descricao: 'A AMA (Associação de Amigos do Autista) é uma entidade sem fins lucrativos criada por um grupo de pais para oferecer apoio e acolhimento a famílias de pessoas autistas. O projeto foi uma reformulação da identidade visual existente, com foco em sensibilidade e humanidade.<br><br>A partir do conceito de peças que se conectam, o sistema gráfico representa a diversidade dentro do espectro e a construção coletiva do cuidado: diferentes formas, diferentes ritmos, diferentes necessidades.',
+    descricao_en: 'AMA (Friends of the Autistic Association) is a non-profit organization founded by a group of parents to provide support and care to families of autistic individuals. The project was a redesign of the existing visual identity, focused on sensitivity and humanity.<br><br>From the concept of pieces that connect, the graphic system represents diversity within the spectrum and the collective construction of care: different shapes, different rhythms, different needs.',
+    imagens: [
+      'imagens/projetos/ama/fotos-01.jpg',
+      'imagens/projetos/ama/fotos-02.jpg',
+      'imagens/projetos/ama/fotos-03.jpg',
+      'imagens/projetos/ama/fotos-04.jpg'
+    ]
   }
 ];
 
@@ -397,6 +436,7 @@ const observadorVideos = new IntersectionObserver(entradas => {
         if (fotoAcimaPendente(v)) return;
         v.src = v.dataset.src; v.removeAttribute('data-src');
       }
+      if (v.dataset.esperando) return;  // vídeo de uma sequência esperando a vez dele
       v.play().catch(() => {});
     } else if (!v.paused) {
       v.pause();
@@ -478,6 +518,23 @@ function criarComparador([antes, depois], en) {
   return box;
 }
 
+/* Vídeos em sequência: ficam lado a lado, mas só um toca por vez. Quando um termina,
+   o próximo começa; depois do último, volta para o primeiro. */
+function encadearVideos(videos) {
+  videos.forEach((v, i) => {
+    v.loop = false;
+    if (i > 0) v.dataset.esperando = '1';
+    v.addEventListener('ended', () => {
+      v.dataset.esperando = '1';
+      const prox = videos[(i + 1) % videos.length];
+      if (prox.dataset.src) { prox.src = prox.dataset.src; prox.removeAttribute('data-src'); }
+      delete prox.dataset.esperando;
+      prox.currentTime = 0;
+      prox.play().catch(() => {});
+    });
+  });
+}
+
 function renderizarExpandido() {
   const p = projetos[projetoAtualIndex];
   const en = idioma === 'en';
@@ -514,6 +571,9 @@ function renderizarExpandido() {
       container.appendChild(criarComparador(item.comparar, en));
       return;
     }
+    // { sequencia: [a, b] } = vídeos lado a lado que tocam um depois do outro
+    const sequencia = item.sequencia;
+    if (sequencia) item = { par: sequencia, largura: 100 };
     if (item.testador) {  // { testador: true } = campo para escrever com a fonte Cosmo
       container.appendChild(criarTestador(en));
       return;
@@ -575,6 +635,7 @@ function renderizarExpandido() {
       });
       linha.appendChild(img);
     });
+    if (sequencia) encadearVideos([...linha.querySelectorAll('video')]);
     container.appendChild(linha);
   });
 
