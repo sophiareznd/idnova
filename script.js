@@ -19,7 +19,7 @@ window.addEventListener('scroll', () => {
 const HOME_IMAGENS = [1, 2, 3, 4, 5, 6, 7, 8, 9].map(n => `imagens/home/home-${n}.jpg?v=3`);
 // cor do S e do menu em cada imagem: 1 amarela, 2 revista, 3 metrô, 4 KitKat, 5 REBOT,
 // 6 AMA, 7 Emilie, 8 Me Contaram, 9 Cosmo
-const HOME_CORES = ['#111111', '#E6D934', '#FF3600', '#E53030', '#E0261B', '#B7D159', '#FF9843', '#C3A6FF', '#E51381'];
+const HOME_CORES = ['#111111', '#E6D934', '#FF3600', '#E53030', '#E0261B', '#FF9843', '#E51381', '#C3A6FF', '#B0105F'];
 const NAV_COR_PADRAO = '#FF568D';
 
 function corDoMenu(cor) {
