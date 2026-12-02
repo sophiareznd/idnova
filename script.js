@@ -185,10 +185,15 @@ const projetos = [
   {
     id: 'mecontaram',
     titulo: 'Me Contaram',
-    ano: '2025',
+    ano: '2026',
     subtitulo: 'Serviço de avaliações de acessibilidade feito para pessoas com deficiência visual',
     subtitulo_en: 'An accessibility review service designed for visually impaired people',
-    meta: [],
+    meta: [
+      { pt: 'Ano', en: 'Year', valor: '2026' },
+      { pt: 'Instituição', en: 'School', valor: 'ESPM São Paulo' },
+      { pt: 'Orientação', en: 'Advisor', valor: 'Vilma Vilarinho' },
+      { pt: 'Créditos', en: 'Credits', valor: 'Fernanda Casagrande<br>Gabriela Nacif<br>Sophia Rezende' }
+    ],
     areas: 'Design de serviços, inovação social, design de identidade, UX/UI',
     areas_en: 'Service design, social innovation, identity design, UX/UI',
     descricao: 'Para uma pessoa com deficiência visual, sair para comer ou fazer compras começa com uma dúvida: o lugar vai ser acessível? Hoje essa informação quase não existe. Ela só aparece quando a pessoa já está lá dentro, diante de um cardápio impresso em letra pequena, de uma maquininha sem som ou de um banheiro sem placa em braille. Quase sempre alguém ajuda na hora, o problema parece resolvido e o estabelecimento nunca fica sabendo. A próxima pessoa encontra a mesma barreira.<br><br>Mapeamos o ecossistema do problema, da pessoa com deficiência visual até os garçons, os donos dos lugares, os apps de avaliação, as leis e a fiscalização. Para cada ator, comparamos o que ele diz querer com o que faz na prática. Também desenhamos a jornada de hoje do Lucas, nossa persona, um jovem de 22 anos com baixa visão. Conferir a conta, pagar e achar o banheiro apareceram como os momentos em que ele mais perde autonomia.<br><br>O Me Contaram é um serviço com dois lados.<br><br>Para quem tem deficiência visual, é um app que funciona por voz. A pessoa fala o nome do lugar, ouve as avaliações de acessibilidade de quem já esteve lá e, depois da visita, conta como foi em 7 passos.<br><br>Para os estabelecimentos, é um painel na web. O dono ouve o que contaram sobre o lugar, responde, assume prazos para melhorar, monta um cardápio acessível e pode contratar uma consultoria. Quem mantém tudo em dia recebe o selo Me Contaram Verificado, com adesivo em relevo para a vitrine.<br><br>Assim, a experiência de uma pessoa deixa de ficar só com ela e passa a melhorar o lugar para quem vem depois.<br><br>O nome vem de como a informação circula entre as pessoas com deficiência visual: alguém me contou. O logo existe em duas versões independentes, uma em braille real e outra escrita. O roxo foi escolhido por ser a cor do Purple Light Up Day, data que dá visibilidade às pessoas com deficiência. Toda a tipografia usa a Atkinson Hyperlegible, criada pelo Braille Institute para baixa visão, com letras parecidas bem diferenciadas, como I, l e 1.<br><br>O app foi desenhado para quem não enxerga a tela inteira de uma vez. Qualquer ação se resolve com até 4 comandos de voz, nenhuma tela fica a mais de 2 níveis do início, o microfone está sempre no mesmo lugar e toda tela tem um botão que lê o conteúdo em voz alta.<br><br>Fizemos protótipos navegáveis do app e do painel web, com vídeos que mostram o serviço do ponto de vista do Lucas e da Keiko, dona de um restaurante. Para medir se o serviço funciona, definimos 3 métricas: quantas pessoas conseguem ser atendidas sem pedir ajuda, quantos estabelecimentos conquistam o selo e quantos respondem às avaliações dentro do prazo.',

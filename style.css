@@ -431,7 +431,7 @@ body:has(#projeto-expandido.ativa) #rodape {
   .projeto-card:nth-child(6) { left: 0;      top: calc(234.8cqw + 390px); width: 62cqw;   } /* Sinapse */
   .projeto-card:nth-child(9) { left: 17cqw;   top: calc(260.1cqw + 516px); width: 35.4cqw; } /* SePosicione */
   .projeto-card:nth-child(8) { left: 55.7cqw; top: calc(260.1cqw + 516px); width: 35.4cqw; } /* Anjos e Fadas */
-  .projeto-card:nth-child(10) { left: 61cqw;  top: calc(297.2cqw + 577px); width: 39cqw;   } /* AMA: último, 140px abaixo do texto do Anjos e Fadas */
+  .projeto-card:nth-child(10) { left: 0;      top: calc(297.2cqw + 577px); width: 39cqw;   } /* AMA: último, alinhado à esquerda, 140px abaixo do texto do Anjos e Fadas */
 }
 
 .projeto-card img,
