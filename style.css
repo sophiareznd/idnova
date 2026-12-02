@@ -1217,6 +1217,174 @@ body:has(#projeto-expandido.ativa) #rodape {
   }
 }
 
+/* ── CONTATO ──
+   Página rosa com um cartão escuro de cantos arredondados; a mensagem é uma frase com lacunas. */
+body:has(#contato.ativa) { background-color: #FF568D; }
+
+#contato.ativa {
+  display: flex;
+  padding-bottom: 80px;
+}
+
+.contato-cartao {
+  --frase: clamp(26px, 3.6vw, 54px);
+  margin: auto;
+  width: min(1100px, 100%);
+  padding: clamp(32px, 6vw, 88px) clamp(24px, 6vw, 96px) clamp(32px, 5vw, 72px);
+  background: #141414;
+  border-radius: 10px;  /* mesmos cantos das imagens dos projetos */
+  color: #fff;
+}
+
+.contato-frase {
+  font-size: var(--frase);
+  line-height: 1.55;
+  letter-spacing: -0.01em;
+}
+
+.lacuna,
+.lacuna-medidor {
+  font: inherit;
+  font-size: var(--frase);
+  letter-spacing: inherit;
+}
+
+.lacuna {
+  max-width: 100%;
+  padding: 0 8px;
+  margin: 0 4px;
+  color: #FF568D;
+  background: none;
+  border: none;
+  border-bottom: 2px solid #4a4a4a;
+  border-radius: 0;
+  outline: none;
+  vertical-align: baseline;
+  transition: border-color 0.2s ease;
+}
+
+.lacuna::placeholder { color: #7a3a52; opacity: 1; }
+.lacuna:focus { border-bottom-color: #FF568D; }
+.lacuna.faltando { border-bottom-color: #ffb3c9; }
+
+/* medidor invisível que calcula a largura de cada lacuna */
+.lacuna-medidor {
+  position: absolute;
+  visibility: hidden;
+  white-space: pre;
+  left: -9999px;
+}
+
+.lacuna-select {
+  position: relative;
+  display: inline-block;
+}
+
+.lacuna-select select {
+  -webkit-appearance: none;
+  appearance: none;
+  cursor: pointer;
+  padding-right: 36px;
+}
+
+.lacuna-select select:invalid,
+.lacuna-select select option[value=""] { color: #7a3a52; }
+
+.lacuna-select::after {
+  content: '';
+  position: absolute;
+  right: 16px;
+  top: 50%;
+  width: 10px;
+  height: 10px;
+  border-right: 2px solid #FF568D;
+  border-bottom: 2px solid #FF568D;
+  transform: translateY(-70%) rotate(45deg);
+  pointer-events: none;
+}
+
+.lacuna-select option { color: #222; }
+
+.contato-mais {
+  display: block;
+  margin-top: 32px;
+  padding: 0;
+  font: inherit;
+  font-size: 16px;
+  text-align: left;
+  color: #9a9a9a;
+  background: none;
+  border: none;
+  cursor: pointer;
+  transition: color 0.15s ease;
+}
+
+.contato-mais:hover { color: #fff; }
+
+.contato-detalhes {
+  display: block;
+  width: 100%;
+  margin-top: 32px;
+  padding: 14px 16px;
+  font: inherit;
+  font-size: 18px;
+  color: #fff;
+  background: #1d1d1d;
+  border: 2px solid #333;
+  border-radius: 10px;
+  outline: none;
+  resize: vertical;
+}
+
+.contato-detalhes:focus { border-color: #FF568D; }
+.contato-detalhes[hidden],
+.contato-mais[hidden] { display: none; }
+.contato-detalhes::placeholder { color: #777; }
+
+.contato-rodape {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+  margin-top: 40px;
+}
+
+.contato-enviar {
+  padding: 16px 36px;
+  font: inherit;
+  font-size: 17px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #fff;
+  background: none;
+  border: 2px solid #FF568D;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.contato-enviar:hover { background: #FF568D; }
+
+.contato-aviso {
+  font-size: 15px;
+  color: #ffb3c9;
+}
+
+.contato-direto {
+  margin-top: 40px;
+  font-size: 15px;
+  color: #9a9a9a;
+}
+
+.contato-direto a { color: #fff; }
+.contato-direto a:hover { color: #FF568D; }
+
+@media (max-width: 600px) {
+  #contato.ativa { padding: 80px 16px 40px; }
+  .contato-cartao { --frase: 22px; }
+  .lacuna { padding: 0 4px; margin: 0 2px; }
+}
+
 /* ── MODO NOTURNO ──
    Só troca fundos e textos; as imagens e vídeos dos projetos ficam como são. */
 body.escuro { background-color: #141414; color: #dcdcdc; }

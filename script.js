@@ -83,10 +83,11 @@ function mostrarPagina(id) {
     iniciarHome();
   } else {
     document.body.classList.remove('home-ativa');
-    corDoMenu(NAV_COR_PADRAO);
+    corDoMenu(id === 'contato' ? '#fff' : NAV_COR_PADRAO);  // no Contato (fundo rosa) o menu fica branco
   }
   // currículo só aparece quando pedem (palavra "Currículo"); trocar de aba guarda
   cvIr('escondido');
+  if (id === 'contato') requestAnimationFrame(ajustarLacunas);
   // vídeos das capas só começam a baixar quando a aba Projetos é aberta
   if (id === 'projetos') carregarAdiados(document.getElementById('projetos'));
 }
@@ -374,7 +375,7 @@ function exibirProjetoAtual() {
    O GitHub Pages não conhece esses caminhos e entrega o 404.html, que volta para cá
    com o caminho em ?p=...; aqui ele é lido e a página certa é aberta. */
 const TITULO_SITE = 'Sophia Rezende';
-const ROTA_DA_PAGINA = { home: '/', projetos: '/projetos', sobre: '/sobre' };
+const ROTA_DA_PAGINA = { home: '/', projetos: '/projetos', sobre: '/sobre', contato: '/contato' };
 const SLUG_DO_PROJETO = { jagerbomb: 'rebot' };  // nomes diferentes do id no endereço
 // outros endereços que também abrem um projeto (/++ e /revista abrem a Revista ++)
 const APELIDOS = { '++': 'maismais', 'revista': 'maismais', 'jagerbomb': 'jagerbomb' };
@@ -391,7 +392,7 @@ function atualizarEndereco(caminho, titulo) {
 function abrirRota(caminho) {
   const nome = decodeURIComponent(caminho).replace(/^\/+|\/+$/g, '').toLowerCase();
   if (!nome) return mostrarPagina('home');
-  if (nome === 'projetos' || nome === 'sobre') return mostrarPagina(nome);
+  if (nome === 'projetos' || nome === 'sobre' || nome === 'contato') return mostrarPagina(nome);
   const p = projetos.find(p => slugDoProjeto(p) === nome || p.id === (APELIDOS[nome] || nome));
   if (p) return abrirProjeto(p.id);
   mostrarPagina('home');  // endereço desconhecido: vai para o início
@@ -977,12 +978,79 @@ function alternarIdioma() {
     const texto = idioma === 'pt' ? el.dataset.pt : el.dataset.en;
     el.innerHTML = texto;
   });
+  // textos de exemplo dentro dos campos (placeholder) também mudam de língua
+  document.querySelectorAll('[data-pt-ph]').forEach(el => {
+    el.placeholder = idioma === 'pt' ? el.dataset.ptPh : el.dataset.enPh;
+  });
+  ajustarLacunas();
 
   if (document.getElementById('projeto-expandido').classList.contains('ativa')) {
     renderizarExpandido();
   }
   atualizarBotaoModo();
 }
+
+/* ── CONTATO ──
+   A mensagem é uma frase com lacunas. Cada lacuna cresce com o que a pessoa digita.
+   "Enviar" abre o programa de e-mail da pessoa com tudo já escrito para sophiarp13@gmail.com
+   (o site não tem servidor, então o envio de verdade sai do e-mail de quem escreve). */
+const EMAIL_CONTATO = 'sophiarp13@gmail.com';
+const medidor = document.createElement('span');
+medidor.className = 'lacuna-medidor';
+document.getElementById('contato-form').appendChild(medidor);
+
+function ajustarLacuna(el) {
+  const texto = el.tagName === 'SELECT' ? el.options[el.selectedIndex].text : (el.value || el.placeholder);
+  medidor.textContent = texto;
+  el.style.width = (medidor.offsetWidth + (el.tagName === 'SELECT' ? 44 : 16)) + 'px';
+}
+
+function ajustarLacunas() {
+  document.querySelectorAll('#contato .lacuna').forEach(ajustarLacuna);
+}
+
+(function () {
+  const form = document.getElementById('contato-form');
+  const aviso = document.getElementById('contato-aviso');
+  form.querySelectorAll('.lacuna').forEach(el => {
+    el.addEventListener('input', () => { ajustarLacuna(el); el.classList.remove('faltando'); });
+    el.addEventListener('change', () => ajustarLacuna(el));
+  });
+  document.getElementById('contato-mais').addEventListener('click', () => {
+    const det = form.querySelector('.contato-detalhes');
+    det.hidden = false;
+    document.getElementById('contato-mais').hidden = true;
+    det.focus();
+  });
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const nome = form.nome.value.trim(), email = form.email.value.trim();
+    const faltam = [];
+    if (!nome) faltam.push(form.nome);
+    if (!email || !form.email.checkValidity()) faltam.push(form.email);
+    faltam.forEach(el => el.classList.add('faltando'));
+    if (faltam.length) {
+      aviso.textContent = idioma === 'en' ? 'Fill in your name and a valid e-mail.' : 'Preencha seu nome e um e-mail válido.';
+      faltam[0].focus();
+      return;
+    }
+    const lugar = form.lugar.value.trim();
+    const assunto = form.assunto.value ? form.assunto.options[form.assunto.selectedIndex].text : '';
+    // monta o texto da frase com o que foi preenchido (lê os campos originais: a cópia não guarda a opção escolhida)
+    const original = form.querySelector('.contato-frase');
+    const valores = [...original.querySelectorAll('input, select')].map(el =>
+      el.tagName === 'SELECT' ? (el.value ? el.options[el.selectedIndex].text : '—') : (el.value.trim() || '—'));
+    const frase = original.cloneNode(true);
+    frase.querySelectorAll('input, select').forEach((el, i) => el.replaceWith(document.createTextNode(valores[i])));
+    let corpo = frase.textContent.replace(/\s+/g, ' ').replace(/\s([,.])/g, '$1').trim();
+    if (form.detalhes.value.trim()) corpo += '\n\n' + form.detalhes.value.trim();
+    const titulo = (idioma === 'en' ? 'Portfolio contact' : 'Contato pelo portfólio') + ' — ' + nome + (lugar ? ' (' + lugar + ')' : '') + (assunto ? ': ' + assunto : '');
+    location.href = 'mailto:' + EMAIL_CONTATO + '?subject=' + encodeURIComponent(titulo) + '&body=' + encodeURIComponent(corpo);
+    aviso.textContent = idioma === 'en'
+      ? 'Your e-mail app should open with the message ready. Just hit send!'
+      : 'Seu e-mail deve abrir com a mensagem pronta. É só enviar!';
+  });
+})();
 
 atualizarBotaoModo();
 

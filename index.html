@@ -7,7 +7,7 @@
   <base href="/">
   <title>Sophia Rezende</title>
   <link rel="icon" type="image/png" href="imagens/teclas/teclas-s.png">
-  <link rel="stylesheet" href="style.css?v=95">
+  <link rel="stylesheet" href="style.css?v=98">
   <script src="https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/page-flip.browser.js"></script>
 </head>
 <body>
@@ -21,7 +21,7 @@
     <ul>
       <li><a href="/projetos" data-pagina="projetos" data-pt="Projetos" data-en="Projects">Projetos</a></li>
       <li><a href="/sobre" data-pagina="sobre" data-pt="Sobre mim" data-en="About">Sobre mim</a></li>
-      <li><a href="mailto:sophiarp13@gmail.com" data-pt="Contato" data-en="Contact">Contato</a></li>
+      <li><a href="/contato" data-pagina="contato" data-pt="Contato" data-en="Contact">Contato</a></li>
       <li><a href="#" onclick="alternarIdioma()">ENG</a></li>
       <li><button class="modo-btn" id="modo-btn" onclick="alternarModo()" aria-label="Modo noturno" title="Modo noturno">
         <svg class="icone-lua" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z"/></svg>
@@ -48,6 +48,39 @@
     </div>
   </section>
 
+  <!-- CONTATO: a mensagem é uma frase com lacunas; "Enviar" abre o e-mail da pessoa já preenchido -->
+  <section id="contato" class="pagina">
+    <form class="contato-cartao" id="contato-form" novalidate>
+      <p class="contato-frase">
+        <span data-pt="Oi, Sophia! Meu nome é" data-en="Hi, Sophia! My name is">Oi, Sophia! Meu nome é</span>
+        <input class="lacuna" name="nome" required autocomplete="name" data-pt-ph="seu nome" data-en-ph="your name" placeholder="seu nome">,
+        <span data-pt="escrevo de" data-en="I'm writing from">escrevo de</span>
+        <input class="lacuna" name="lugar" autocomplete="organization" data-pt-ph="empresa, escola ou cidade" data-en-ph="company, school or city" placeholder="empresa, escola ou cidade">
+        <span data-pt="e queria conversar sobre" data-en="and I'd like to talk about">e queria conversar sobre</span>
+        <span class="lacuna-select"><select class="lacuna" name="assunto">
+          <option value="" data-pt="um assunto" data-en="a topic">um assunto</option>
+          <option data-pt="um projeto freelance" data-en="a freelance project">um projeto freelance</option>
+          <option data-pt="uma vaga ou estágio" data-en="a job or internship">uma vaga ou estágio</option>
+          <option data-pt="uma parceria" data-en="a collaboration">uma parceria</option>
+          <option data-pt="um trabalho do portfólio" data-en="a portfolio piece">um trabalho do portfólio</option>
+          <option data-pt="outra coisa" data-en="something else">outra coisa</option>
+        </select></span>.
+        <span data-pt="Pode me responder em" data-en="You can reply to me at">Pode me responder em</span>
+        <input class="lacuna" name="email" type="email" required autocomplete="email" data-pt-ph="voce@email.com" data-en-ph="you@email.com" placeholder="voce@email.com">.
+      </p>
+
+      <button type="button" class="contato-mais" id="contato-mais" data-pt="+ Quer contar mais? Escreva uma mensagem" data-en="+ Want to say more? Write a message">+ Quer contar mais? Escreva uma mensagem</button>
+      <textarea class="contato-detalhes" name="detalhes" rows="4" hidden data-pt-ph="Conte um pouco mais…" data-en-ph="Tell me a bit more…" placeholder="Conte um pouco mais…"></textarea>
+
+      <div class="contato-rodape">
+        <button type="submit" class="contato-enviar"><span data-pt="Enviar mensagem" data-en="Send message">Enviar mensagem</span> →</button>
+        <p class="contato-aviso" id="contato-aviso" aria-live="polite"></p>
+      </div>
+
+      <p class="contato-direto"><span data-pt="Ou escreva direto para" data-en="Or write directly to">Ou escreva direto para</span> <a href="mailto:sophiarp13@gmail.com">sophiarp13@gmail.com</a></p>
+    </form>
+  </section>
+
   <!-- PROJETOS -->
   <section id="projetos" class="pagina">
     <div class="projetos-lista">
@@ -67,7 +100,7 @@
         <p class="card-desc" data-pt="Linha de produtos ValueUp para a Nestlé." data-en="ValueUp product line for Nestlé.">Linha de produtos ValueUp para a Nestlé.</p>
       </a>
       <a class="projeto-card" href="/mecontaram">
-        <video data-src="imagens/projetos/mecontaram/mc-01.mp4" autoplay muted loop playsinline aria-label="Me Contaram"></video>
+        <video data-src="imagens/projetos/mecontaram/mc-01.mp4" poster="imagens/projetos/mecontaram/mc-01-poster.jpg" autoplay muted loop playsinline aria-label="Me Contaram"></video>
         <p class="card-titulo">Me Contaram</p>
         <p class="card-desc" data-pt="Serviço de avaliações de acessibilidade feito para pessoas com deficiência visual." data-en="An accessibility review service designed for visually impaired people.">Serviço de avaliações de acessibilidade feito para pessoas com deficiência visual.</p>
       </a>
@@ -165,6 +198,6 @@
     <span class="lightbox-contador" id="lightbox-contador"></span>
   </div>
 
-  <script src="script.js?v=140"></script>
+  <script src="script.js?v=142"></script>
 </body>
 </html>
