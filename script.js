@@ -16,7 +16,7 @@ window.addEventListener('scroll', () => {
 // HOME: imagens da pasta Capas_Home empilhadas na tela inteira. Quem abre o site vê a primeira;
 // mexer o mouse para a direita e para baixo vai avançando pelas imagens, em ordem,
 // até a última no canto de baixo à direita. No celular, arrastar o dedo faz o mesmo.
-const HOME_IMAGENS = [1, 2, 3, 4, 5, 6, 7, 8, 9].map(n => `imagens/home/home-${n}.jpg?v=3`);
+const HOME_IMAGENS = [1, 2, 3, 4, 5, 6, 7, 8, 9].map(n => `imagens/home/home-${n}.jpg?v=4`);
 // cor do S e do menu em cada imagem: 1 amarela, 2 revista, 3 metrô, 4 KitKat, 5 REBOT,
 // 6 AMA, 7 Emilie, 8 Me Contaram, 9 Cosmo
 const HOME_CORES = ['#111111', '#E6D934', '#FF3600', '#E53030', '#E0261B', '#FF9843', '#E51381', '#C3A6FF', '#B0105F'];
