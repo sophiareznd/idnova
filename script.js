@@ -145,7 +145,7 @@ const projetos = [
       { src: 'imagens/projetos/maismais/fotos-revista-aberta.jpg', menor: true },
       { src: 'imagens/projetos/maismais/fotos-02.jpg', largura: 90 },
       'imagens/projetos/maismais/fotos-paginas.webp',
-      { olho: '“Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation.”' },
+      { olho: 'Mais do que produzir “mais do mesmo”, a maismais busca oferecer conteúdo que acrescente algo: profundidade, qualidade e espaço para pensar.', olho_en: 'Rather than producing “more of the same”, maismais aims to offer content that adds something: depth, quality and room to think.' },
       ['imagens/projetos/maismais/fotos-03.jpg', 'imagens/projetos/maismais/fotos-04.jpg'],
       'imagens/projetos/maismais/video-grid.mp4',
       { src: 'imagens/projetos/maismais/fotos-leitura.jpg', largura: 70 },
