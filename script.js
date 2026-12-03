@@ -936,7 +936,7 @@ function criarLinhaRobo(item, titulo, en) {
   new IntersectionObserver((entradas, obs) => {
     if (!entradas[0].isIntersecting) return;
     obs.disconnect();
-    import('./rebot3d.js?v=3').then(m => m.criarRobo3D(caixa, {
+    import('./rebot3d.js?v=4').then(m => m.criarRobo3D(caixa, {
       glb: item.robo3d,
       rotulos: en
         ? { montar: 'Assemble', explodir: 'Explode', aria: 'Assemble and explode the robot' }
@@ -1378,6 +1378,8 @@ const CURSOR_DO_PROJETO = {
     alvoX = e.clientX; alvoY = e.clientY;
     if (!bolinha.classList.contains('ativa')) { x = alvoX; y = alvoY; bolinha.classList.add('ativa'); }
     const alvo = e.target instanceof Element ? e.target : document.body;
+    // no robô 3D a bolinha some e volta a seta normal, para arrastar a barra e girar com precisão
+    bolinha.classList.toggle('escondida', !!alvo.closest('.robo3d'));
     bolinha.classList.toggle('sobre-link', !!alvo.closest('a, button, .projeto-card, .exp-linha img, .exp-linha video, .exp-carrossel img, select, input[type=range]'));
     // na Revista ++ o cursor vira o "+" e no SePosicione vira as formas:
     // em cima do card deles na aba Projetos e em toda a página do projeto

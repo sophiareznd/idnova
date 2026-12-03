@@ -1659,6 +1659,13 @@ html.cursor-proprio,
 html.cursor-proprio * {
   cursor: none !important;
 }
+/* ...menos no robô 3D do REBOT: lá volta o cursor normal (a bolinha atrapalhava arrastar) */
+html.cursor-proprio .robo3d,
+html.cursor-proprio .robo3d * { cursor: default !important; }
+html.cursor-proprio .robo3d canvas { cursor: grab !important; }
+html.cursor-proprio .robo3d canvas:active { cursor: grabbing !important; }
+html.cursor-proprio .robo3d input[type=range] { cursor: pointer !important; }
+.cursor-bolinha.ativa.escondida { opacity: 0; }
 
 
 /* ── CARROSSEL (Anjos e Fadas) ── posts lado a lado que se arrastam para o lado */

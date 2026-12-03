@@ -113,6 +113,7 @@ const etapa = (t, atraso) => suave((t - atraso) / (1 - ATRASO));
 export function criarRobo3D(caixa, { glb, explodido = 1, rotulos = {} } = {}) {
   const palco = document.createElement('div');
   palco.className = 'robo3d-palco';
+  palco.setAttribute('data-lenis-prevent', '');  // a rodinha do mouse dá zoom no robô em vez de rolar a página
   const barra = document.createElement('div');
   barra.className = 'robo3d-barra';
   barra.innerHTML = `<span>${rotulos.montar || 'Montar'}</span><input type="range" min="0" max="1000" value="${explodido * 1000}" aria-label="${rotulos.aria || 'Montar e explodir o robô'}"><span>${rotulos.explodir || 'Explodir'}</span>`;
@@ -139,7 +140,8 @@ export function criarRobo3D(caixa, { glb, explodido = 1, rotulos = {} } = {}) {
 
   const camera = new THREE.PerspectiveCamera(30, 1, 0.01, 20);
   const controles = new OrbitControls(camera, renderer.domElement);
-  controles.enableZoom = false;
+  controles.enableZoom = true;   // rodinha do mouse aproxima e afasta
+  controles.zoomSpeed = 0.8;
   controles.enablePan = false;
   controles.enableDamping = true;
   controles.autoRotate = true;
@@ -203,6 +205,8 @@ export function criarRobo3D(caixa, { glb, explodido = 1, rotulos = {} } = {}) {
     controles.target.copy(centro);
     const dist = raio / Math.sin(THREE.MathUtils.degToRad(camera.fov / 2)) * 0.68;
     camera.position.copy(centro).add(new THREE.Vector3(-0.55, 0.62, 0.9).normalize().multiplyScalar(dist));
+    controles.minDistance = dist * 0.3;   // limites do zoom
+    controles.maxDistance = dist * 1.6;
     controles.update();
     carregando.remove();
     caixa.classList.add('pronto');
