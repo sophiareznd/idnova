@@ -1228,8 +1228,9 @@ const CURSOR_DO_PROJETO = {
     const card = alvo.closest('a.projeto-card');
     const dentro = document.getElementById('projeto-expandido').classList.contains('ativa') && projetos[projetoAtualIndex].id;
     const projeto = card ? card.getAttribute('href').slice(1) : (dentro || '');
-    const modoAtual = CURSOR_DO_PROJETO[projeto];
-    new Set(Object.values(CURSOR_DO_PROJETO)).forEach(modo => bolinha.classList.toggle(modo, modo === modoAtual));
+    // em cima da foto do Sobre mim a bolinha vira um coração
+    const modoAtual = alvo.closest('.sobre-foto') ? 'modo-coracao' : CURSOR_DO_PROJETO[projeto];
+    new Set([...Object.values(CURSOR_DO_PROJETO), 'modo-coracao']).forEach(modo => bolinha.classList.toggle(modo, modo === modoAtual));
   }, { passive: true });
   document.documentElement.addEventListener('mouseleave', () => bolinha.classList.remove('ativa'));
   (function seguir() {

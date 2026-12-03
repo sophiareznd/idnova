@@ -1492,6 +1492,22 @@ body.escuro .contato-cartao {
 
 .contato-enviar:hover { background: #FF568D; color: #fff; }
 
+/* Behance e LinkedIn: botões redondos com o logo, ao lado do "Enviar mensagem" */
+.contato-rede {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  color: var(--texto);
+  border: 2px solid #FF568D;
+  border-radius: 50%;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+.contato-rede svg { width: 18px; height: 18px; fill: currentColor; }
+.contato-rede:hover { background: #FF568D; color: #fff; }
+.contato-aviso:empty { display: none; }
+
 .contato-aviso {
   font-size: 13px;
   color: #FF568D;
@@ -1588,6 +1604,9 @@ body.escuro .cursor-bolinha { mix-blend-mode: screen; }
 .cursor-mais { fill: #EFE134; }   /* amarelo dos + da revista */
 .cursor-forma { fill: #5EFF22; }  /* verde escolhido pela Sophia */
 .cursor-cobra { fill: #E0261B; }  /* vermelho de sinalização do REBOT */
+.cursor-coracao { fill: #FF568D; }  /* coração rosa em cima da foto do Sobre mim */
+/* o coração fica sempre no rosa puro, sem se misturar com as cores da foto */
+.cursor-bolinha.modo-coracao, body.escuro .cursor-bolinha.modo-coracao { mix-blend-mode: normal; }
 
 .cursor-bolinha.modo-mais,
 .cursor-bolinha.modo-forma,
@@ -1598,7 +1617,9 @@ body.escuro .cursor-bolinha { mix-blend-mode: screen; }
 .cursor-bolinha.modo-forma.sobre-link,
 .cursor-bolinha.modo-chuva.sobre-link,
 .cursor-bolinha.modo-estrela.sobre-link,
-.cursor-bolinha.modo-cobra.sobre-link {
+.cursor-bolinha.modo-cobra.sobre-link,
+.cursor-bolinha.modo-coracao,
+.cursor-bolinha.modo-coracao.sobre-link {
   width: 30px;
   height: 30px;
   margin: -15px 0 0 -15px;
@@ -1618,7 +1639,8 @@ body.escuro .cursor-bolinha { mix-blend-mode: screen; }
 .cursor-bolinha.modo-forma .cursor-forma,
 .cursor-bolinha.modo-chuva .cursor-chuva,
 .cursor-bolinha.modo-estrela .cursor-estrela,
-.cursor-bolinha.modo-cobra .cursor-cobra {
+.cursor-bolinha.modo-cobra .cursor-cobra,
+.cursor-bolinha.modo-coracao .cursor-coracao {
   opacity: 1;
   transform: none;
 }
