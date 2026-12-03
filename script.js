@@ -1174,6 +1174,13 @@ addEventListener('resize', () => { if (document.getElementById('contato').classL
 })();
 
 /* ── CURSOR ── um círculo rosa substitui a seta do mouse e a persegue (com atraso suave) */
+// projetos em que o cursor vira um desenho (os desenhos estão no index.html)
+const CURSOR_DO_PROJETO = {
+  maismais: 'modo-mais',       // o "+" da revista
+  seposicione: 'modo-forma',   // as formas
+  cosmo: 'modo-chuva',         // o guarda-chuvinha do drinque
+  sinapse: 'modo-estrela'      // a estrela
+};
 (function () {
   const bolinha = document.getElementById('cursor-bolinha');
   if (!bolinha || !matchMedia('(hover: hover) and (pointer: fine)').matches) return;
@@ -1188,8 +1195,7 @@ addEventListener('resize', () => { if (document.getElementById('contato').classL
     const card = e.target.closest('a.projeto-card');
     const dentro = document.getElementById('projeto-expandido').classList.contains('ativa') && projetos[projetoAtualIndex].id;
     const projeto = card ? card.getAttribute('href').slice(1) : (dentro || '');
-    bolinha.classList.toggle('modo-mais', projeto === 'maismais');
-    bolinha.classList.toggle('modo-forma', projeto === 'seposicione');
+    Object.entries(CURSOR_DO_PROJETO).forEach(([id, modo]) => bolinha.classList.toggle(modo, projeto === id));
   }, { passive: true });
   document.documentElement.addEventListener('mouseleave', () => bolinha.classList.remove('ativa'));
   (function seguir() {

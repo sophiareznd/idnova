@@ -1590,8 +1590,12 @@ body.escuro .cursor-bolinha { mix-blend-mode: screen; }
 
 .cursor-bolinha.modo-mais,
 .cursor-bolinha.modo-forma,
+.cursor-bolinha.modo-chuva,
+.cursor-bolinha.modo-estrela,
 .cursor-bolinha.modo-mais.sobre-link,
-.cursor-bolinha.modo-forma.sobre-link {
+.cursor-bolinha.modo-forma.sobre-link,
+.cursor-bolinha.modo-chuva.sobre-link,
+.cursor-bolinha.modo-estrela.sobre-link {
   width: 30px;
   height: 30px;
   margin: -15px 0 0 -15px;
@@ -1608,7 +1612,9 @@ body.escuro .cursor-bolinha { mix-blend-mode: screen; }
 }
 
 .cursor-bolinha.modo-mais .cursor-mais,
-.cursor-bolinha.modo-forma .cursor-forma {
+.cursor-bolinha.modo-forma .cursor-forma,
+.cursor-bolinha.modo-chuva .cursor-chuva,
+.cursor-bolinha.modo-estrela .cursor-estrela {
   opacity: 1;
   transform: none;
 }
