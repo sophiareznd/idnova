@@ -324,8 +324,8 @@ const projetos = [
     ],
     areas: 'Social media, design digital, comunicação',
     areas_en: 'Social media, digital design, communication',
-    descricao: 'Anjos & Fadas é uma organização independente de proteção animal localizada no Brooklin, em São Paulo. Como social media voluntária, desenvolvo peças digitais voltadas para divulgação, campanhas de adoção, arrecadação e fortalecimento da presença online da instituição.<br><br>O trabalho parte da identidade visual já existente e busca criar uma comunicação consistente e afetiva, capaz de engajar o público e ampliar o alcance da causa.',
-    descricao_en: 'Anjos & Fadas is an independent animal protection organization located in Brooklin, São Paulo. As a volunteer social media designer, I develop digital pieces for outreach, adoption campaigns, fundraising, and strengthening the institution\'s online presence.<br><br>The work builds on the existing visual identity and aims to create consistent and affective communication, capable of engaging the audience and broadening the reach of the cause.',
+    descricao: 'Anjos & Fadas é uma organização independente de proteção animal localizada no Brooklin, em São Paulo. Como social media voluntária, desenvolvo peças digitais voltadas à divulgação da instituição, campanhas de adoção, arrecadação e fortalecimento de sua presença online.<br><br>Meu trabalho parte da identidade visual já existente e explora diferentes formas de comunicação para aproximar o abrigo do público. A partir de conteúdos criativos e interativos, busco transformar informações sobre os animais em narrativas que despertem identificação, curiosidade e interesse pela adoção. Entre os projetos desenvolvidos, estão quizzes que convidam o público a descobrir com qual gatinho mais se identifica, publicações temáticas inspiradas no álbum de figurinhas da Copa do Mundo e carrosséis informativos sobre adoção responsável.<br><br>Também desenvolvi uma série de currículos fictícios para os gatos disponíveis para adoção, apresentando suas personalidades e características de forma descontraída, como se estivessem em busca de uma oportunidade de emprego. A proposta é utilizar o humor e a linguagem das redes sociais para tornar cada animal mais próximo e memorável, incentivando o público a conhecer suas histórias.<br><br>As peças combinam criatividade, consistência visual e propósito, contribuindo para uma comunicação mais afetiva e acessível. O projeto reforça meu interesse por design como ferramenta de conexão, capaz de traduzir causas importantes em conteúdos que informam, engajam e mobilizam pessoas.',
+    descricao_en: 'Anjos & Fadas is an independent animal protection organization located in Brooklin, São Paulo. As a volunteer social media designer, I create digital pieces to promote the organization, its adoption and fundraising campaigns, and to strengthen its online presence.<br><br>My work builds on the existing visual identity and explores different ways of communicating to bring the shelter closer to its audience. Through creative and interactive content, I try to turn information about the animals into stories that spark identification, curiosity and interest in adoption. The projects include quizzes that invite people to find out which cat they relate to most, themed posts inspired by the World Cup sticker album, and informative carousels about responsible adoption.<br><br>I also created a series of fictional résumés for the cats available for adoption, presenting their personalities and traits in a lighthearted way, as if they were looking for a job opportunity. The idea is to use humor and the language of social media to make each animal more relatable and memorable, encouraging people to get to know their stories.<br><br>The pieces combine creativity, visual consistency and purpose, contributing to more affectionate and accessible communication. The project reinforces my interest in design as a tool for connection, able to translate important causes into content that informs, engages and mobilizes people.',
     // { carrossel: [...] } = posts lado a lado que se arrastam para o lado (como no Instagram)
     imagens: [
       { src: A + 'capa.jpg', arredondada: true },
@@ -812,6 +812,7 @@ function criarCarrossel(item, titulo) {
   const empilhavel = !item.visiveis;
   if (empilhavel) trilho.classList.add('arrastavel', 'empilhado');
   let abertoEm = 0;
+  let segurandoAgora = () => false;
   const abrir = () => {
     // no celular o toque também dispara o "mouse em cima": o clique logo depois não amplia o post
     if (Date.now() - abertoEm < 600) return true;
@@ -822,8 +823,18 @@ function criarCarrossel(item, titulo) {
     trilho.classList.add('abrindo');
     trilho.classList.remove('empilhado');
     trilho.scrollLeft = 0;
-    setTimeout(() => { trilho.scrollLeft = 0; trilho.classList.remove('abrindo'); }, 1100);
+    clearTimeout(timerAbrir);
+    timerAbrir = setTimeout(() => { trilho.scrollLeft = 0; trilho.classList.remove('abrindo'); }, 1100);
     return true;
+  };
+  let timerAbrir = 0;
+  // o mouse saindo do carrossel junta os posts de novo na pilha (no celular ele fica aberto)
+  const fechar = () => {
+    if (trilho.classList.contains('empilhado') || trilho.classList.contains('segurando')) return;
+    clearTimeout(timerAbrir);
+    trilho.classList.add('abrindo');  // sem encaixe enquanto volta para o começo
+    trilho.scrollLeft = 0;
+    trilho.classList.add('empilhado');
   };
   item.carrossel.forEach((src, i) => {
     const img = document.createElement('img');
@@ -846,7 +857,10 @@ function criarCarrossel(item, titulo) {
     trilho.appendChild(img);
   });
   // o mouse passando pelo post de cima da pilha espalha o carrossel
-  if (empilhavel && matchMedia('(hover: hover)').matches) trilho.firstChild.addEventListener('mouseenter', abrir);
+  if (empilhavel && matchMedia('(hover: hover)').matches) {
+    trilho.firstChild.addEventListener('mouseenter', abrir);
+    trilho.addEventListener('mouseleave', () => { if (!segurandoAgora()) fechar(); });
+  }
   if (!item.visiveis) {
     // trackpad: um gesto mais para o lado do que para baixo fica com o carrossel
     // (sem isso a rolagem suave da página pegaria o gesto e o carrossel não andaria)
@@ -871,11 +885,15 @@ function criarCarrossel(item, titulo) {
       }
       if (trilho.dataset.arrastou === '1') trilho.scrollLeft = inicioScroll - dx;
     });
-    addEventListener('pointerup', () => {
+    addEventListener('pointerup', e => {
       if (!segurando) return;
       segurando = false;
       trilho.classList.remove('segurando');  // o scroll-snap volta e encaixa no post mais próximo
+      // soltou o arraste já fora do carrossel: aí sim ele volta para a pilha
+      const alvo = document.elementFromPoint(e.clientX, e.clientY);
+      if (!alvo || !trilho.contains(alvo)) fechar();
     });
+    segurandoAgora = () => segurando;
   }
   return trilho;
 }
