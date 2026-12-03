@@ -1605,8 +1605,6 @@ body.escuro .cursor-bolinha { mix-blend-mode: screen; }
 .cursor-forma { fill: #5EFF22; }  /* verde escolhido pela Sophia */
 .cursor-cobra { fill: #E0261B; }  /* vermelho de sinalização do REBOT */
 .cursor-coracao { fill: #FF568D; }  /* coração rosa em cima da foto do Sobre mim */
-/* o coração fica sempre no rosa puro, sem se misturar com as cores da foto */
-.cursor-bolinha.modo-coracao, body.escuro .cursor-bolinha.modo-coracao { mix-blend-mode: normal; }
 
 .cursor-bolinha.modo-mais,
 .cursor-bolinha.modo-forma,
