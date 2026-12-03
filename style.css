@@ -1550,7 +1550,7 @@ body.escuro .exp-desc a { color: #8f96ff !important; }
 /* ── CURSOR ──
    A bolinha do "i" do Sophia segue o mouse com um pequeno atraso. Ela é branca com mescla
    "diferença" (como no site da CLOU): fica escura no fundo claro e inverte a cor em cima
-   das imagens. A seta normal do mouse continua aparecendo. */
+   das imagens. Ela substitui a seta do mouse. */
 .cursor-bolinha {
   position: fixed;
   top: 0;
@@ -1584,5 +1584,11 @@ body.escuro .exp-desc a { color: #8f96ff !important; }
 
 @media (hover: none), (pointer: coarse) {
   .cursor-bolinha { display: none; }
+}
+
+/* a seta do mouse some (só quando o script ligou a bolinha, para nunca ficar sem cursor) */
+html.cursor-proprio,
+html.cursor-proprio * {
+  cursor: none !important;
 }
 

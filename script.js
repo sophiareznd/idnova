@@ -1173,10 +1173,11 @@ addEventListener('resize', () => { if (document.getElementById('contato').classL
   });
 })();
 
-/* ── CURSOR ── a bolinha do "i" persegue o mouse (com atraso suave) */
+/* ── CURSOR ── a bolinha do "i" substitui a seta do mouse e a persegue (com atraso suave) */
 (function () {
   const bolinha = document.getElementById('cursor-bolinha');
   if (!bolinha || !matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+  document.documentElement.classList.add('cursor-proprio');  // esconde a seta: a bolinha é o cursor
   let alvoX = -100, alvoY = -100, x = -100, y = -100;
   addEventListener('mousemove', e => {
     alvoX = e.clientX; alvoY = e.clientY;
@@ -1185,8 +1186,9 @@ addEventListener('resize', () => { if (document.getElementById('contato').classL
   }, { passive: true });
   document.documentElement.addEventListener('mouseleave', () => bolinha.classList.remove('ativa'));
   (function seguir() {
-    x += (alvoX - x) * 0.2;
-    y += (alvoY - y) * 0.2;
+    // como agora ela é o próprio cursor, o atraso é bem pequeno
+    x += (alvoX - x) * 0.45;
+    y += (alvoY - y) * 0.45;
     bolinha.style.transform = `translate(${x}px, ${y}px)`;
     requestAnimationFrame(seguir);
   })();
