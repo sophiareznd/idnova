@@ -52,8 +52,13 @@ function iniciarHome() {
         if (Math.hypot(x - homeMouseInicio.x, y - homeMouseInicio.y) < 12) return;
         homeMouseLiberado = true;
       }
-      const progresso = (x / window.innerWidth + y / window.innerHeight) / 2; // 0 = canto de cima à esquerda, 1 = canto de baixo à direita
-      mostrarImagemHome(Math.floor(progresso * HOME_IMAGENS.length));
+      // posição na diagonal da tela: 0 = canto de cima à esquerda, 1 = canto de baixo à direita
+      const d = Math.min(1, Math.max(0, (x / window.innerWidth + y / window.innerHeight) / 2));
+      // Faixas iguais na diagonal dariam muito espaço às capas do meio e só os cantinhos
+      // para a primeira e a última (a tela é "mais larga" no meio da diagonal). Esta conta
+      // corrige isso: cada capa fica com a mesma área da tela.
+      const area = d <= 0.5 ? 2 * d * d : 1 - 2 * (1 - d) * (1 - d);
+      mostrarImagemHome(Math.floor(area * HOME_IMAGENS.length));
     };
     window.addEventListener('mousemove', e => mover(e.clientX, e.clientY));
     cena.addEventListener('touchmove', e => { const t = e.touches[0]; mover(t.clientX, t.clientY); }, { passive: true });
