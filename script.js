@@ -811,6 +811,7 @@ function criarCarrossel(item, titulo) {
   trilho.style.setProperty('--visiveis', item.visiveis || 3.3);  // 3,3 = o próximo post aparece cortado
   const empilhavel = !item.visiveis;
   if (empilhavel) trilho.classList.add('arrastavel', 'empilhado');
+  else trilho.classList.add('baguncado');  // posts solos: lado a lado, mas meio tortos como as pilhas
   let abertoEm = 0;
   let segurandoAgora = () => false;
   const abrir = () => {

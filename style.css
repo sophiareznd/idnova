@@ -1700,6 +1700,18 @@ html.cursor-proprio * {
   transition-delay: 0s;
 }
 
+/* posts solos: cada um levemente torto e desalinhado; com o mouse em cima ele se endireita */
+.exp-carrossel.baguncado { padding: 20px 8px; margin: -6px 0; overflow: visible; }
+.exp-carrossel.baguncado img {
+  transform: translate(var(--dx-solo), var(--dy-solo)) rotate(var(--giro-solo));
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.exp-carrossel.baguncado img:nth-child(3n+1) { --giro-solo: -3deg; --dx-solo: 4px; --dy-solo: 6px; }
+.exp-carrossel.baguncado img:nth-child(3n+2) { --giro-solo: 2.5deg; --dx-solo: -2px; --dy-solo: -6px; }
+.exp-carrossel.baguncado img:nth-child(3n+3) { --giro-solo: -1.5deg; --dx-solo: -6px; --dy-solo: 10px; }
+.exp-carrossel.baguncado img:hover { transform: translateY(-4px) rotate(0deg); }
+
 /* enquanto o mouse arrasta, o encaixe desliga para o trilho acompanhar a mão */
 .exp-carrossel.segurando { scroll-snap-type: none; }
 .exp-carrossel.segurando img { pointer-events: none; }
@@ -1707,4 +1719,5 @@ html.cursor-proprio * {
 /* no celular: um post e meio por vez, arrastando com o dedo */
 @media (max-width: 700px) {
   .exp-carrossel { --visiveis: 1.3 !important; }
+  .exp-carrossel.baguncado { overflow-x: auto; }  /* no celular os solos também passam com o dedo */
 }
