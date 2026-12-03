@@ -303,9 +303,10 @@ const projetos = [
     descricao_en: 'Rebot is a beetleweight combat robot designed by my brother. Its weapon is a spinning blade mounted underneath the robot, built to take on the vertical spinners that dominate the category. The name is a pun he came up with: "rebote" (Portuguese for a snake\'s strike) + "robot", a nod to the way the robot attacks, like a striking snake.<br><br>From that idea, I built the project\'s visual identity around energy that is stored up and released all at once. The symbol is a viper coiled into a circle, jaws open, ready to strike. The circle refers to the weapon\'s rotating motion, and the faceted drawing gives the animal a mechanical look. I chose a wide, angular typeface reminiscent of machined parts.<br><br>The palette is minimal: black, white and a signal red. The black and white set the tone of a hazard label, and the red works like a warning sign. No noise and no extra lines, just a predator built to spin.<br><br>Want to know more about the robot? Visit its blog: <a href="https://rebot.spinup.fail" target="_blank" style="color:#0e1ae8;text-decoration:none;">rebot.spinup.fail</a>',
     imagens: [
       'imagens/projetos/rebot/video-faixa-logo.mp4',                 // faixa 1920x330 com o logo animado
-      'imagens/projetos/rebot/rebot-posters-parede.jpg',             // pôsteres
+      // pôsteres + o robô em 3D ao lado, com a barra que monta e explode (rebot3d.js)
+      { robo3d: 'imagens/projetos/rebot/rebot.glb', imagem: 'imagens/projetos/rebot/rebot-posters-parede.jpg', proporcao: 2000 / 1215 },
       { src: 'imagens/projetos/rebot/rebot-02.jpg', largura: 50 },     // símbolo
-      { src: 'imagens/projetos/rebot/video-paleta.mp4', largura: 65 }, // cores
+      'imagens/projetos/rebot/video-paleta.mp4',                     // cores
       { par: ['imagens/projetos/rebot/rebot-04.jpg', 'imagens/projetos/rebot/rebot-05.jpg', 'imagens/projetos/rebot/rebot-03.jpg'], largura: 100 },  // caneca, chaveiro, notebook
       'imagens/projetos/rebot/rebot-01.jpg',                         // logo
       { src: 'imagens/projetos/rebot/rebot-06.jpg', largura: 40 }      // adesivos
@@ -708,6 +709,10 @@ function renderizarExpandido() {
       container.appendChild(criarCarrossel(item, p.titulo));
       return;
     }
+    if (item.robo3d) {  // { robo3d: modelo.glb, video } = vídeo à esquerda e o robô em 3D à direita
+      container.appendChild(criarLinhaRobo(item, p.titulo, en));
+      return;
+    }
     if (item.testador) {  // { testador: true } = campo para escrever com a fonte Cosmo
       container.appendChild(criarTestador(en));
       return;
@@ -899,6 +904,40 @@ function criarCarrossel(item, titulo) {
   return trilho;
 }
 
+/* imagem ou vídeo + robô 3D lado a lado, com a mesma altura. O visualizador (rebot3d.js, com three.js)
+   só é baixado quando esta linha aparece, então as outras páginas não ficam mais pesadas. */
+function criarLinhaRobo(item, titulo, en) {
+  const linha = document.createElement('div');
+  linha.className = 'exp-linha-robo';
+  if (item.proporcao) linha.style.setProperty('--prop', item.proporcao);
+  let midia;
+  if (item.video) {
+    midia = document.createElement('video');
+    midia.dataset.src = item.video;
+    midia.muted = true; midia.loop = true; midia.playsInline = true; midia.preload = 'metadata';
+    midia.dataset.arquivo = new URL(item.video, location.href).href;
+    observadorVideos.observe(midia);
+  } else {
+    midia = document.createElement('img');
+    midia.src = item.imagem; midia.loading = 'lazy'; midia.alt = titulo;
+  }
+  midia.addEventListener('click', () => abrirLightbox(midia));
+  const caixa = document.createElement('div');
+  caixa.className = 'robo3d';
+  linha.append(midia, caixa);
+  new IntersectionObserver((entradas, obs) => {
+    if (!entradas[0].isIntersecting) return;
+    obs.disconnect();
+    import('./rebot3d.js?v=2').then(m => m.criarRobo3D(caixa, {
+      glb: item.robo3d,
+      rotulos: en
+        ? { montar: 'Assemble', explodir: 'Explode', aria: 'Assemble and explode the robot' }
+        : { montar: 'Montar', explodir: 'Explodir', aria: 'Montar e explodir o robô' }
+    })).catch(e => { console.error(e); caixa.classList.add('erro'); });
+  }, { rootMargin: '300px' }).observe(caixa);
+  return linha;
+}
+
 function alternarAbout() {
   const secao = document.getElementById('projeto-expandido');
   const aberto = secao.classList.toggle('about-aberto');
@@ -1043,7 +1082,7 @@ function arquivoDe(el) {
 }
 
 function abrirLightbox(el) {
-  lightboxItens = [...document.querySelectorAll('#exp-imagens .exp-linha > img, #exp-imagens .exp-linha > video, #exp-imagens .exp-carrossel > img')].map(arquivoDe);
+  lightboxItens = [...document.querySelectorAll('#exp-imagens .exp-linha > img, #exp-imagens .exp-linha > video, #exp-imagens .exp-carrossel > img, #exp-imagens .exp-linha-robo > video, #exp-imagens .exp-linha-robo > img')].map(arquivoDe);
   lightboxIndice = Math.max(0, lightboxItens.indexOf(arquivoDe(el)));
   const lb = document.getElementById('lightbox');
   lb.classList.toggle('unica', lightboxItens.length < 2);
