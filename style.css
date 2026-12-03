@@ -1733,6 +1733,7 @@ html.cursor-proprio * {
 .exp-linha-robo .robo3d { flex: 0.85 1 0; }
 /* sozinho: painel horizontal */
 .exp-robo-solo .robo3d { flex: 1 1 auto; aspect-ratio: 16 / 9; }
+.robo3d { border-radius: 10px; }  /* mesmos cantos das imagens dos projetos */
 .robo3d {
   position: relative;
   display: flex;
