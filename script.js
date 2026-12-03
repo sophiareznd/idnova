@@ -329,10 +329,10 @@ const projetos = [
     // { carrossel: [...] } = posts lado a lado que se arrastam para o lado (como no Instagram)
     imagens: [
       { src: A + 'capa.jpg', arredondada: true },
-      { carrossel: [A + 'memoria-01.jpg', A + 'memoria-02.jpg', A + 'memoria-03.jpg', A + 'memoria-04.jpg', A + 'memoria-05.jpg'] },
+      { carrossel: [A + 'copa-01.jpg', A + 'copa-02.jpg', A + 'copa-03.jpg', A + 'copa-04.jpg', A + 'copa-05.jpg', A + 'copa-06.jpg', A + 'copa-07.jpg', A + 'copa-08.jpg'] },
       { carrossel: [A + 'solo-01-festa-junina.jpg', A + 'solo-02-carinho.jpg', A + 'solo-03-aprontei.jpg'], visiveis: 3 },
       { carrossel: [A + 'emprego-01.jpg', A + 'emprego-02.jpg', A + 'emprego-03.jpg', A + 'emprego-04.jpg', A + 'emprego-05.jpg', A + 'emprego-06.jpg', A + 'emprego-07.jpg'] },
-      { carrossel: [A + 'copa-01.jpg', A + 'copa-02.jpg', A + 'copa-03.jpg', A + 'copa-04.jpg', A + 'copa-05.jpg', A + 'copa-06.jpg', A + 'copa-07.jpg', A + 'copa-08.jpg'] },
+      { carrossel: [A + 'memoria-01.jpg', A + 'memoria-02.jpg', A + 'memoria-03.jpg', A + 'memoria-04.jpg', A + 'memoria-05.jpg'] },
       { carrossel: [A + 'teste-01.jpg', A + 'teste-02.jpg', A + 'teste-03.jpg', A + 'teste-04.jpg', A + 'teste-05.jpg', A + 'teste-06.jpg', A + 'teste-07.jpg', A + 'teste-08.jpg'] }
     ]
   },
@@ -800,14 +800,39 @@ function renderizarExpandido() {
 }
 
 /* ── CARROSSEL ── posts lado a lado, com a borda arredondada. Arrasta com o mouse (ou o dedo,
-   ou o trackpad) e, ao soltar, encaixa no post mais próximo. Um clique sem arrastar amplia o post. */
+   ou o trackpad) e, ao soltar, encaixa no post mais próximo. Um clique sem arrastar amplia o post.
+   Os carrosséis começam como uma pilha bagunçada de posts; ao passar o mouse na pilha (ou tocar,
+   no celular) ela se espalha na fileira. Os posts solos ({ visiveis: 3 }) já ficam lado a lado. */
+// "bagunça" de cada post da pilha: giro (graus) e deslocamento (px); o primeiro fica por cima
+const BAGUNCA = [[-3, 0, 0], [7, 28, -10], [-9, -14, 12], [5, 40, 8], [-6, 12, -14], [10, -18, 6], [-8, 32, 14], [4, -8, -8]];
 function criarCarrossel(item, titulo) {
   const trilho = document.createElement('div');
   trilho.className = 'exp-carrossel';
   trilho.style.setProperty('--visiveis', item.visiveis || 3.3);  // 3,3 = o próximo post aparece cortado
-  if (!item.visiveis) trilho.classList.add('arrastavel');
-  item.carrossel.forEach(src => {
+  const empilhavel = !item.visiveis;
+  if (empilhavel) trilho.classList.add('arrastavel', 'empilhado');
+  let abertoEm = 0;
+  const abrir = () => {
+    // no celular o toque também dispara o "mouse em cima": o clique logo depois não amplia o post
+    if (Date.now() - abertoEm < 600) return true;
+    if (!trilho.classList.contains('empilhado')) return false;
+    abertoEm = Date.now();
+    // o encaixe (scroll-snap) fica desligado enquanto os posts se espalham, senão ele
+    // pularia para o meio do carrossel; depois da animação volta a valer a partir do primeiro post
+    trilho.classList.add('abrindo');
+    trilho.classList.remove('empilhado');
+    trilho.scrollLeft = 0;
+    setTimeout(() => { trilho.scrollLeft = 0; trilho.classList.remove('abrindo'); }, 1100);
+    return true;
+  };
+  item.carrossel.forEach((src, i) => {
     const img = document.createElement('img');
+    const [giro, dx, dy] = BAGUNCA[i % BAGUNCA.length];
+    img.style.setProperty('--i', i);
+    img.style.setProperty('--giro', giro + 'deg');
+    img.style.setProperty('--dx', dx + 'px');
+    img.style.setProperty('--dy', dy + 'px');
+    img.style.zIndex = item.carrossel.length - i;
     img.src = src;
     img.alt = titulo;
     img.loading = 'lazy';
@@ -815,10 +840,13 @@ function criarCarrossel(item, titulo) {
     img.draggable = false;
     img.addEventListener('click', e => {
       if (trilho.dataset.arrastou === '1') { e.preventDefault(); return; }
+      if (abrir()) return;  // na pilha, o primeiro toque só espalha os posts
       abrirLightbox(img);
     });
     trilho.appendChild(img);
   });
+  // o mouse passando pelo post de cima da pilha espalha o carrossel
+  if (empilhavel && matchMedia('(hover: hover)').matches) trilho.firstChild.addEventListener('mouseenter', abrir);
   if (!item.visiveis) {
     // trackpad: um gesto mais para o lado do que para baixo fica com o carrossel
     // (sem isso a rolagem suave da página pegaria o gesto e o carrossel não andaria)
@@ -827,7 +855,7 @@ function criarCarrossel(item, titulo) {
     }, { passive: true });
     let inicioX = 0, inicioScroll = 0, segurando = false;
     trilho.addEventListener('pointerdown', e => {
-      if (e.pointerType !== 'mouse' || e.button !== 0) return;
+      if (e.pointerType !== 'mouse' || e.button !== 0 || trilho.classList.contains('empilhado')) return;
       segurando = true;
       trilho.dataset.arrastou = '0';
       inicioX = e.clientX;

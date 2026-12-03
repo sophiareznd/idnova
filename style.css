@@ -1685,6 +1685,21 @@ html.cursor-proprio * {
   user-select: none;
   -webkit-user-drag: none;
 }
+/* folga em cima e embaixo para os posts girados da pilha não serem cortados */
+.exp-carrossel.arrastavel { padding: 26px 0; margin: -6px 0; }
+.exp-carrossel.arrastavel img {
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.5s ease;
+  transition-delay: calc(var(--i) * 35ms);
+}
+/* pilha: todos os posts voltam para cima do primeiro, cada um meio torto */
+.exp-carrossel.empilhado { overflow: hidden; scroll-snap-type: none; }
+.exp-carrossel.abrindo { scroll-snap-type: none; }
+.exp-carrossel.empilhado img {
+  transform: translate(calc(-1 * var(--i) * (100% + var(--vao)) + var(--dx) + 34px), var(--dy)) rotate(var(--giro));
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.14);
+  transition-delay: 0s;
+}
+
 /* enquanto o mouse arrasta, o encaixe desliga para o trilho acompanhar a mão */
 .exp-carrossel.segurando { scroll-snap-type: none; }
 .exp-carrossel.segurando img { pointer-events: none; }
