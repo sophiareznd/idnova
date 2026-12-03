@@ -1586,7 +1586,7 @@ body.escuro .cursor-bolinha { mix-blend-mode: screen; }
 }
 
 .cursor-mais { fill: #EFE134; }   /* amarelo dos + da revista */
-.cursor-forma { fill: #FF6010; }  /* laranja do SePosicione */
+.cursor-forma { fill: #5EFF22; }  /* verde escolhido pela Sophia */
 
 .cursor-bolinha.modo-mais,
 .cursor-bolinha.modo-forma,
@@ -1597,6 +1597,14 @@ body.escuro .cursor-bolinha { mix-blend-mode: screen; }
   margin: -15px 0 0 -15px;
   border-radius: 0;
   background: transparent;
+}
+
+/* a forma do SePosicione é um pouco menor que o + */
+.cursor-bolinha.modo-forma,
+.cursor-bolinha.modo-forma.sobre-link {
+  width: 22px;
+  height: 22px;
+  margin: -11px 0 0 -11px;
 }
 
 .cursor-bolinha.modo-mais .cursor-mais,
