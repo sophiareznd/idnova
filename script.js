@@ -113,6 +113,7 @@ function mostrarPagina(id) {
   if (id === 'projetos') document.querySelectorAll('#projetos video[data-src]').forEach(v => observadorCapas.observe(v));
 }
 
+const A = 'imagens/projetos/anjosefadas/';  // pasta do Anjos e Fadas (encurta a lista)
 const projetos = [
   {
     id: 'maismais',
@@ -325,11 +326,14 @@ const projetos = [
     areas_en: 'Social media, digital design, communication',
     descricao: 'Anjos & Fadas é uma organização independente de proteção animal localizada no Brooklin, em São Paulo. Como social media voluntária, desenvolvo peças digitais voltadas para divulgação, campanhas de adoção, arrecadação e fortalecimento da presença online da instituição.<br><br>O trabalho parte da identidade visual já existente e busca criar uma comunicação consistente e afetiva, capaz de engajar o público e ampliar o alcance da causa.',
     descricao_en: 'Anjos & Fadas is an independent animal protection organization located in Brooklin, São Paulo. As a volunteer social media designer, I develop digital pieces for outreach, adoption campaigns, fundraising, and strengthening the institution\'s online presence.<br><br>The work builds on the existing visual identity and aims to create consistent and affective communication, capable of engaging the audience and broadening the reach of the cause.',
+    // { carrossel: [...] } = posts lado a lado que se arrastam para o lado (como no Instagram)
     imagens: [
-      'imagens/projetos/anjosefadas/fotos-01.jpg',
-      'imagens/projetos/anjosefadas/fotos-02.jpg',
-      'imagens/projetos/anjosefadas/fotos-03.jpg',
-      'imagens/projetos/anjosefadas/fotos-04.jpg'
+      { src: A + 'capa.jpg', arredondada: true },
+      { carrossel: [A + 'memoria-01.jpg', A + 'memoria-02.jpg', A + 'memoria-03.jpg', A + 'memoria-04.jpg', A + 'memoria-05.jpg'] },
+      { carrossel: [A + 'solo-01-festa-junina.jpg', A + 'solo-02-carinho.jpg', A + 'solo-03-aprontei.jpg'], visiveis: 3 },
+      { carrossel: [A + 'emprego-01.jpg', A + 'emprego-02.jpg', A + 'emprego-03.jpg', A + 'emprego-04.jpg', A + 'emprego-05.jpg', A + 'emprego-06.jpg', A + 'emprego-07.jpg'] },
+      { carrossel: [A + 'copa-01.jpg', A + 'copa-02.jpg', A + 'copa-03.jpg', A + 'copa-04.jpg', A + 'copa-05.jpg', A + 'copa-06.jpg', A + 'copa-07.jpg', A + 'copa-08.jpg'] },
+      { carrossel: [A + 'teste-01.jpg', A + 'teste-02.jpg', A + 'teste-03.jpg', A + 'teste-04.jpg', A + 'teste-05.jpg', A + 'teste-06.jpg', A + 'teste-07.jpg', A + 'teste-08.jpg'] }
     ]
   },
   {
@@ -700,6 +704,10 @@ function renderizarExpandido() {
     const sequencia = item.sequencia;
     const legenda = en && item.legenda_en ? item.legenda_en : item.legenda;  // texto ao lado das imagens
     if (sequencia) item = { par: sequencia, largura: 100 };
+    if (item.carrossel) {  // { carrossel: [...], visiveis } = fileira de posts que se arrasta para o lado
+      container.appendChild(criarCarrossel(item, p.titulo));
+      return;
+    }
     if (item.testador) {  // { testador: true } = campo para escrever com a fonte Cosmo
       container.appendChild(criarTestador(en));
       return;
@@ -713,6 +721,7 @@ function renderizarExpandido() {
     }
     const linha = document.createElement('div');
     linha.className = Array.isArray(item) ? 'exp-linha exp-par' : 'exp-linha';
+    if (item.arredondada) linha.classList.add('exp-arredondada');
     if (item.par) linha.classList.add('exp-par-alinhado');
     if (item.menor || item.largura) {
       linha.classList.add('exp-menor');
@@ -788,6 +797,59 @@ function renderizarExpandido() {
   // a seção só fica visível depois do mostrarPagina, então o leitor mede o espaço no próximo frame
   requestAnimationFrame(iniciarRevista);
   requestAnimationFrame(prepararOlhos);
+}
+
+/* ── CARROSSEL ── posts lado a lado, com a borda arredondada. Arrasta com o mouse (ou o dedo,
+   ou o trackpad) e, ao soltar, encaixa no post mais próximo. Um clique sem arrastar amplia o post. */
+function criarCarrossel(item, titulo) {
+  const trilho = document.createElement('div');
+  trilho.className = 'exp-carrossel';
+  trilho.style.setProperty('--visiveis', item.visiveis || 3.3);  // 3,3 = o próximo post aparece cortado
+  if (!item.visiveis) trilho.classList.add('arrastavel');
+  item.carrossel.forEach(src => {
+    const img = document.createElement('img');
+    img.src = src;
+    img.alt = titulo;
+    img.loading = 'lazy';
+    img.decoding = 'async';
+    img.draggable = false;
+    img.addEventListener('click', e => {
+      if (trilho.dataset.arrastou === '1') { e.preventDefault(); return; }
+      abrirLightbox(img);
+    });
+    trilho.appendChild(img);
+  });
+  if (!item.visiveis) {
+    // trackpad: um gesto mais para o lado do que para baixo fica com o carrossel
+    // (sem isso a rolagem suave da página pegaria o gesto e o carrossel não andaria)
+    trilho.addEventListener('wheel', e => {
+      if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) e.stopPropagation();
+    }, { passive: true });
+    let inicioX = 0, inicioScroll = 0, segurando = false;
+    trilho.addEventListener('pointerdown', e => {
+      if (e.pointerType !== 'mouse' || e.button !== 0) return;
+      segurando = true;
+      trilho.dataset.arrastou = '0';
+      inicioX = e.clientX;
+      inicioScroll = trilho.scrollLeft;
+    });
+    addEventListener('pointermove', e => {
+      if (!segurando) return;
+      const dx = e.clientX - inicioX;
+      // só vira "arrastar" depois de andar um pouco: um clique parado continua ampliando o post
+      if (Math.abs(dx) > 5 && trilho.dataset.arrastou !== '1') {
+        trilho.dataset.arrastou = '1';
+        trilho.classList.add('segurando');
+      }
+      if (trilho.dataset.arrastou === '1') trilho.scrollLeft = inicioScroll - dx;
+    });
+    addEventListener('pointerup', () => {
+      if (!segurando) return;
+      segurando = false;
+      trilho.classList.remove('segurando');  // o scroll-snap volta e encaixa no post mais próximo
+    });
+  }
+  return trilho;
 }
 
 function alternarAbout() {
@@ -934,7 +996,7 @@ function arquivoDe(el) {
 }
 
 function abrirLightbox(el) {
-  lightboxItens = [...document.querySelectorAll('#exp-imagens .exp-linha > img, #exp-imagens .exp-linha > video')].map(arquivoDe);
+  lightboxItens = [...document.querySelectorAll('#exp-imagens .exp-linha > img, #exp-imagens .exp-linha > video, #exp-imagens .exp-carrossel > img')].map(arquivoDe);
   lightboxIndice = Math.max(0, lightboxItens.indexOf(arquivoDe(el)));
   const lb = document.getElementById('lightbox');
   lb.classList.toggle('unica', lightboxItens.length < 2);
@@ -1222,7 +1284,7 @@ const CURSOR_DO_PROJETO = {
     alvoX = e.clientX; alvoY = e.clientY;
     if (!bolinha.classList.contains('ativa')) { x = alvoX; y = alvoY; bolinha.classList.add('ativa'); }
     const alvo = e.target instanceof Element ? e.target : document.body;
-    bolinha.classList.toggle('sobre-link', !!alvo.closest('a, button, .projeto-card, .exp-linha img, .exp-linha video, select, input[type=range]'));
+    bolinha.classList.toggle('sobre-link', !!alvo.closest('a, button, .projeto-card, .exp-linha img, .exp-linha video, .exp-carrossel img, select, input[type=range]'));
     // na Revista ++ o cursor vira o "+" e no SePosicione vira as formas:
     // em cima do card deles na aba Projetos e em toda a página do projeto
     const card = alvo.closest('a.projeto-card');
