@@ -259,7 +259,7 @@ const projetos = [
       { src: 'imagens/projetos/sinapse/foto-cartazes-sombra.jpg', largura: 50 },
       'imagens/projetos/sinapse/foto-metro.jpg',
       { src: 'imagens/projetos/sinapse/video-parede.mp4', largura: 35 },
-      'imagens/projetos/sinapse/video-site.mp4'
+      'imagens/projetos/sinapse/video-site-curto.mp4'
     ]
   },
   {
