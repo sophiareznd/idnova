@@ -146,8 +146,10 @@ export function criarRobo3D(caixa, { glb, explodido = 1, rotulos = {} } = {}) {
   controles.enableDamping = true;
   controles.autoRotate = true;
   controles.autoRotateSpeed = 0.6;
-  // no celular o dedo rola a página; o robô só gira sozinho
-  if (matchMedia('(pointer: coarse)').matches) controles.enabled = false;
+  // no celular: arrastar para o lado gira o robô, arrastar para cima/baixo continua rolando
+  // a página, e o movimento de pinça dá zoom
+  controles.touches = { ONE: THREE.TOUCH.ROTATE, TWO: THREE.TOUCH.DOLLY_ROTATE };
+  renderer.domElement.style.touchAction = 'pan-y';
 
   const robo = new THREE.Group();
   robo.rotation.x = -Math.PI / 2;  // o modelo vem com Z para cima

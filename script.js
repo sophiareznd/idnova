@@ -936,7 +936,7 @@ function criarLinhaRobo(item, titulo, en) {
   new IntersectionObserver((entradas, obs) => {
     if (!entradas[0].isIntersecting) return;
     obs.disconnect();
-    import('./rebot3d.js?v=4').then(m => m.criarRobo3D(caixa, {
+    import('./rebot3d.js?v=5').then(m => m.criarRobo3D(caixa, {
       glb: item.robo3d,
       rotulos: en
         ? { montar: 'Assemble', explodir: 'Explode', aria: 'Assemble and explode the robot' }
