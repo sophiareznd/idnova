@@ -1548,17 +1548,19 @@ body.escuro .cv-btn:hover { color: #FF568D; }
 body.escuro .exp-desc a { color: #8f96ff !important; }
 
 /* ── CURSOR ──
-   A bolinha do "i" do Sophia segue o mouse com um pequeno atraso. Ela é branca com mescla
-   "diferença" (como no site da CLOU): fica escura no fundo claro e inverte a cor em cima
-   das imagens. Ela substitui a seta do mouse. */
+   Um círculo rosa no lugar da seta do mouse, com mescla "diferença" (como no site da CLOU):
+   a cor dele se inverte conforme o que está embaixo, então muda em cima das imagens. */
 .cursor-bolinha {
   position: fixed;
   top: 0;
   left: 0;
   z-index: 1000;
-  width: 22px;
-  height: 22px;
-  margin: -11px 0 0 -11px;
+  width: 12px;
+  height: 12px;
+  margin: -6px 0 0 -6px;
+  border-radius: 50%;
+  /* com a mescla "diferença", esta cor (o inverso do rosa #FF568D) aparece rosa no fundo branco */
+  background: #00A972;
   pointer-events: none;
   mix-blend-mode: difference;
   opacity: 0;
@@ -1568,18 +1570,11 @@ body.escuro .exp-desc a { color: #8f96ff !important; }
 
 .cursor-bolinha.ativa { opacity: 1; }
 
-/* em cima de links e botões a bolinha cresce um pouco */
+/* em cima de links e botões o círculo cresce um pouco */
 .cursor-bolinha.sobre-link {
-  width: 40px;
-  height: 40px;
-  margin: -20px 0 0 -20px;
-}
-
-.cursor-bolinha svg {
-  display: block;
-  width: 100%;
-  height: 100%;
-  fill: #fffffc;
+  width: 24px;
+  height: 24px;
+  margin: -12px 0 0 -12px;
 }
 
 @media (hover: none), (pointer: coarse) {

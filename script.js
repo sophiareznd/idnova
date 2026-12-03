@@ -1173,7 +1173,7 @@ addEventListener('resize', () => { if (document.getElementById('contato').classL
   });
 })();
 
-/* ── CURSOR ── a bolinha do "i" substitui a seta do mouse e a persegue (com atraso suave) */
+/* ── CURSOR ── um círculo rosa substitui a seta do mouse e a persegue (com atraso suave) */
 (function () {
   const bolinha = document.getElementById('cursor-bolinha');
   if (!bolinha || !matchMedia('(hover: hover) and (pointer: fine)').matches) return;
