@@ -9,8 +9,10 @@
   <link rel="icon" type="image/svg+xml" href="imagens/favicon.svg">
   <link rel="icon" type="image/png" sizes="32x32" href="imagens/favicon-32.png">
   <link rel="apple-touch-icon" href="imagens/favicon-180.png">
-  <link rel="stylesheet" href="style.css?v=104">
+  <link rel="stylesheet" href="style.css?v=106">
   <script src="https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/page-flip.browser.js"></script>
+  <!-- rolagem suave e "pesada" na aba Projetos e nos projetos -->
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
 </head>
 <body>
   <script>try { if (localStorage.getItem('modo') === 'escuro') document.body.classList.add('escuro'); } catch (e) {}</script>
@@ -166,7 +168,7 @@
     </div>
     <div class="exp-nav">
       <a class="exp-nav-link" id="exp-link-anterior" href="/">← <span id="exp-anterior"></span></a>
-      <span class="exp-nav-link exp-nav-topo" role="button" tabindex="0" aria-label="Voltar ao topo" title="Voltar ao topo" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })">↑</span>
+      <span class="exp-nav-link exp-nav-topo" role="button" tabindex="0" aria-label="Voltar ao topo" title="Voltar ao topo" onclick="rolarPara(0, true)">↑</span>
       <a class="exp-nav-link exp-nav-proximo" id="exp-link-proximo" href="/"><span id="exp-proximo"></span> →</a>
     </div>
   </section>
@@ -201,6 +203,6 @@
     <span class="lightbox-contador" id="lightbox-contador"></span>
   </div>
 
-  <script src="script.js?v=151"></script>
+  <script src="script.js?v=153"></script>
 </body>
 </html>

@@ -87,6 +87,7 @@ function mostrarPagina(id) {
   }
   // currículo só aparece quando pedem (palavra "Currículo"); trocar de aba guarda
   cvIr('escondido');
+  ligarRolagemSuave(id === 'projetos' || id === 'projeto-expandido');
   if (id === 'contato') requestAnimationFrame(ajustarLacunas);
   // vídeos das capas só começam a baixar quando a aba Projetos é aberta
   if (id === 'projetos') carregarAdiados(document.getElementById('projetos'));
@@ -373,7 +374,82 @@ function exibirProjetoAtual() {
   mostrarPagina('projeto-expandido');
   const p = projetos[projetoAtualIndex];
   atualizarEndereco('/' + slugDoProjeto(p), p.titulo.replace('\n', ' ') + ' — ' + TITULO_SITE);
-  window.scrollTo(0, 0);
+  rolarPara(0, false);
+}
+
+/* ── ROLAGEM SUAVE ──
+   Na aba Projetos e dentro dos projetos a página desliza com um pouco de inércia ("pesada"),
+   como no site da CLOU. Usa a biblioteca Lenis; nas outras abas a rolagem é a normal.
+   No celular (toque) o Lenis deixa a rolagem nativa, que já é suave. */
+let lenis = null;
+
+function ligarRolagemSuave(ligar) {
+  const semAnimacao = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (ligar && !lenis && window.Lenis && !semAnimacao) {
+    lenis = new Lenis({ lerp: 0.075, wheelMultiplier: 0.9 });
+  } else if (!ligar && lenis) {
+    lenis.destroy();
+    lenis = null;
+  }
+}
+
+(function quadro(t) {
+  if (lenis) lenis.raf(t);
+  requestAnimationFrame(quadro);
+})(performance.now());
+
+function rolarPara(y, suave) {
+  if (lenis) lenis.scrollTo(y, { immediate: !suave, duration: 1.4 });
+  else window.scrollTo({ top: y, behavior: suave ? 'smooth' : 'instant' });
+}
+
+/* ── OLHOS ANIMADOS ──
+   Cada olho (citação grande) aparece linha por linha, numa "cortina" que corre da esquerda
+   para a direita quando ele entra na tela, como os títulos do site da CLOU. */
+const observadorOlhos = new IntersectionObserver(entradas => {
+  entradas.forEach(({ target: o, isIntersecting }) => {
+    // enquanto as fotos de cima não carregam, a página fica "curta" e o olho parece estar na tela
+    if (!isIntersecting || fotoAcimaPendente(o)) return;
+    observadorOlhos.unobserve(o);
+    o.classList.add('visivel');
+    // terminada a animação, volta a ser texto corrido (assim ele se ajusta se a janela mudar)
+    const linhas = o.querySelectorAll('.olho-linha').length;
+    setTimeout(() => { o.textContent = o.dataset.texto; o.classList.add('pronto'); }, 1200 + linhas * 120 + 100);
+  });
+}, { threshold: 0.35 });
+
+function prepararOlhos() {
+  const semAnimacao = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('#exp-imagens .exp-olho:not(.preparado)').forEach(o => {
+    o.classList.add('preparado');
+    if (semAnimacao) return;
+    const texto = o.textContent;
+    o.dataset.texto = texto;
+    // descobre onde o navegador quebra as linhas
+    o.textContent = '';
+    const palavras = texto.split(' ').map((p, i, todas) => {
+      const s = document.createElement('span');
+      s.textContent = p + (i < todas.length - 1 ? ' ' : '');
+      o.appendChild(s);
+      return s;
+    });
+    const linhas = [];
+    palavras.forEach(s => {
+      const ultima = linhas[linhas.length - 1];
+      if (!ultima || s.offsetTop > ultima.top + 2) linhas.push({ top: s.offsetTop, texto: s.textContent });
+      else ultima.texto += s.textContent;
+    });
+    o.textContent = '';
+    linhas.forEach((l, i) => {
+      const linha = document.createElement('span');
+      linha.className = 'olho-linha';
+      linha.style.setProperty('--i', i);
+      linha.innerHTML = '<span class="olho-cortina"><span class="olho-texto"></span></span>';
+      linha.querySelector('.olho-texto').textContent = l.texto;
+      o.appendChild(linha);
+    });
+    observadorOlhos.observe(o);
+  });
 }
 
 /* ── ENDEREÇOS (rotas) ──
@@ -431,6 +507,10 @@ function fotoAcimaPendente(v) {
 }
 
 function reavaliarVideos() {
+  document.querySelectorAll('#exp-imagens .exp-olho.preparado:not(.visivel)').forEach(o => {
+    observadorOlhos.unobserve(o);
+    observadorOlhos.observe(o);
+  });
   document.querySelectorAll('#exp-imagens video[data-src]').forEach(v => {
     observadorVideos.unobserve(v);
     observadorVideos.observe(v);
@@ -458,13 +538,13 @@ const observadorVideos = new IntersectionObserver(entradas => {
 const COSMO_TEXTO = 'A COSMOPOLITAN PLEASE';
 let cosmoTexto = COSMO_TEXTO;
 let cosmoTamanho = 40;
-// cores da paleta da Cosmo com mais contraste no fundo claro ('' = cor normal do texto)
+// cores da Cosmo escolhidas pela Sophia ('' = cor normal do texto)
 const COSMO_CORES = [
   { cor: '', pt: 'Cor do texto', en: 'Text color' },
-  { cor: '#F291B3', pt: 'Rosa', en: 'Pink' },
-  { cor: '#A5BFEB', pt: 'Azul', en: 'Blue' },
-  { cor: '#D6B8E6', pt: 'Lilás', en: 'Lilac' },
-  { cor: '#F6C14E', pt: 'Laranja', en: 'Orange' }
+  { cor: '#FF6CA4', pt: 'Rosa', en: 'Pink' },
+  { cor: '#FEB938', pt: 'Laranja', en: 'Orange' },
+  { cor: '#7FEFC7', pt: 'Verde-água', en: 'Aqua' },
+  { cor: '#86ADF2', pt: 'Azul', en: 'Blue' }
 ];
 let cosmoCor = '';
 
@@ -686,6 +766,7 @@ function renderizarExpandido() {
 
   // a seção só fica visível depois do mostrarPagina, então o leitor mede o espaço no próximo frame
   requestAnimationFrame(iniciarRevista);
+  requestAnimationFrame(prepararOlhos);
 }
 
 function alternarAbout() {
@@ -838,6 +919,7 @@ function abrirLightbox(el) {
   lb.classList.toggle('unica', lightboxItens.length < 2);
   mostrarLightbox();
   lb.classList.add('ativo');
+  if (lenis) lenis.stop();
 }
 
 function mostrarLightbox() {
@@ -887,6 +969,7 @@ function passarLightbox(direcao) {
 
 function fecharLightbox() {
   document.getElementById('lightbox').classList.remove('ativo');
+  if (lenis) lenis.start();
   const video = document.getElementById('lightbox-video');
   video.pause();
   video.removeAttribute('src'); video.load();
