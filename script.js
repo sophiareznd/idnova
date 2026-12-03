@@ -144,6 +144,7 @@ const projetos = [
     descricao: 'Cosmo é uma tipografia serifada condensada desenvolvida ao longo de um semestre inteiro, do estudo de princípios até a construção no Glyphs. O processo começou à mão, com muitos testes e explorações até a definição da direção formal, com orientação do designer tipográfico Leopoldo Leal.<br><br>A inspiração parte das taças de coquetel, traduzida em serifas alongadas, detalhes afiados e contraste médio. O resultado é uma fonte que une precisão geométrica e sofisticação.',
     descricao_en: 'Cosmo is a condensed serif typeface developed over an entire semester, from studying principles to building it in Glyphs. The process started by hand, with many tests and explorations until the formal direction was defined, under the guidance of typographic designer Leopoldo Leal.<br><br>The inspiration comes from cocktail glasses, translated into elongated serifs, sharp details, and medium contrast. The result is a typeface that combines geometric precision and sophistication, applied to a fictional brand universe built especially for it.',
     imagens: [
+      { testador: true },
       'imagens/projetos/cosmo/fotos-capa.jpg',
       { comparar: ['imagens/projetos/cosmo/comparar-antes.jpg', 'imagens/projetos/cosmo/comparar-depois.jpg'] },
       { src: 'imagens/projetos/cosmo/video-grade-frases.mp4', largura: 70 },
@@ -152,8 +153,7 @@ const projetos = [
       { src: 'imagens/projetos/cosmo/video-drinks-loop.mp4', largura: 50 },
       { src: 'imagens/projetos/cosmo/fotos-cheers.jpg', largura: 70 },
       { src: 'imagens/projetos/cosmo/fotos-02.jpg', largura: 80 },
-      { src: 'imagens/projetos/cosmo/video-construindo.mp4', largura: 50 },
-      { testador: true }
+      { src: 'imagens/projetos/cosmo/video-construindo.mp4', largura: 50 }
     ]
   },
   {
@@ -458,6 +458,15 @@ const observadorVideos = new IntersectionObserver(entradas => {
 const COSMO_TEXTO = 'A COSMOPOLITAN PLEASE';
 let cosmoTexto = COSMO_TEXTO;
 let cosmoTamanho = 40;
+// cores da paleta da Cosmo com mais contraste no fundo claro ('' = cor normal do texto)
+const COSMO_CORES = [
+  { cor: '', pt: 'Cor do texto', en: 'Text color' },
+  { cor: '#F291B3', pt: 'Rosa', en: 'Pink' },
+  { cor: '#A5BFEB', pt: 'Azul', en: 'Blue' },
+  { cor: '#D6B8E6', pt: 'Lilás', en: 'Lilac' },
+  { cor: '#F6C14E', pt: 'Laranja', en: 'Orange' }
+];
+let cosmoCor = '';
 
 function filtrarCosmo(texto) {
   return texto.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toUpperCase().replace(/[^A-Z ,.•]/g, '');
@@ -472,6 +481,10 @@ function criarTestador(en) {
         <span>${en ? 'Type here' : 'Escreva aqui'}</span>
         <input type="text" spellcheck="false" autocomplete="off" maxlength="120">
       </label>
+      <div class="testador-cores" role="radiogroup" aria-label="${en ? 'Color' : 'Cor'}">
+        <span>${en ? 'Color' : 'Cor'}</span>
+        <div>${COSMO_CORES.map(c => `<button type="button" role="radio" class="testador-bolinha${c.cor ? '' : ' padrao'}" data-cor="${c.cor}" style="${c.cor ? '--bolinha:' + c.cor : ''}" aria-label="${en ? c.en : c.pt}" title="${en ? c.en : c.pt}"></button>`).join('')}</div>
+      </div>
       <label class="testador-tamanho">
         <span>${en ? 'Size' : 'Tamanho'} <b></b></span>
         <input type="range" min="16" max="${innerWidth < 600 ? 120 : 220}" step="1">
@@ -483,7 +496,10 @@ function criarTestador(en) {
   const amostra = box.querySelector('.testador-amostra');
   const numero = box.querySelector('b');
 
+  const bolinhas = [...box.querySelectorAll('.testador-bolinha')];
   const atualizar = () => {
+    amostra.style.color = cosmoCor;
+    bolinhas.forEach(b => b.setAttribute('aria-checked', b.dataset.cor === cosmoCor));
     amostra.textContent = cosmoTexto || ' ';
     amostra.style.fontSize = cosmoTamanho + 'px';
     numero.textContent = cosmoTamanho;
@@ -504,6 +520,7 @@ function criarTestador(en) {
     atualizar();
   });
   faixa.addEventListener('input', () => { cosmoTamanho = +faixa.value; atualizar(); });
+  bolinhas.forEach(b => b.addEventListener('click', () => { cosmoCor = b.dataset.cor; atualizar(); }));
   atualizar();
   return box;
 }

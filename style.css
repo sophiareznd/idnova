@@ -877,6 +877,41 @@ body:has(#projeto-expandido.ativa) #rodape {
   border-color: #FF568D;
 }
 
+/* bolinhas para trocar a cor do texto do testador */
+.testador-cores {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 13px;
+  color: #777;
+}
+
+.testador-cores div {
+  display: flex;
+  gap: 8px;
+  padding: 3px 0;
+}
+
+.testador-bolinha {
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  background: var(--bolinha);
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.12) inset;
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+
+/* a primeira bolinha é a cor normal do texto (preto no claro, branco no escuro) */
+.testador-bolinha.padrao { background: #222; }
+body.escuro .testador-bolinha.padrao { background: #ececec; }
+
+.testador-bolinha:hover { transform: scale(1.12); }
+.testador-bolinha[aria-checked="true"] { border-color: #fff; box-shadow: 0 0 0 2px #FF568D; }
+body.escuro .testador-bolinha[aria-checked="true"] { border-color: #141414; }
+
 .testador-tamanho {
   flex: 0 1 260px;
 }
