@@ -1179,7 +1179,9 @@ const CURSOR_DO_PROJETO = {
   maismais: 'modo-mais',       // o "+" da revista
   seposicione: 'modo-forma',   // as formas
   cosmo: 'modo-chuva',         // o guarda-chuvinha do drinque
-  sinapse: 'modo-estrela'      // a estrela
+  sinapse: 'modo-estrela',     // a estrela
+  jagerbomb: 'modo-cobra',     // a cobra do REBOT (dentro da página o id ainda é jagerbomb)
+  rebot: 'modo-cobra'          // ... e no card o endereço é /rebot
 };
 (function () {
   const bolinha = document.getElementById('cursor-bolinha');
@@ -1195,7 +1197,8 @@ const CURSOR_DO_PROJETO = {
     const card = e.target.closest('a.projeto-card');
     const dentro = document.getElementById('projeto-expandido').classList.contains('ativa') && projetos[projetoAtualIndex].id;
     const projeto = card ? card.getAttribute('href').slice(1) : (dentro || '');
-    Object.entries(CURSOR_DO_PROJETO).forEach(([id, modo]) => bolinha.classList.toggle(modo, projeto === id));
+    const modoAtual = CURSOR_DO_PROJETO[projeto];
+    new Set(Object.values(CURSOR_DO_PROJETO)).forEach(modo => bolinha.classList.toggle(modo, modo === modoAtual));
   }, { passive: true });
   document.documentElement.addEventListener('mouseleave', () => bolinha.classList.remove('ativa'));
   (function seguir() {
