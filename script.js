@@ -1183,6 +1183,13 @@ addEventListener('resize', () => { if (document.getElementById('contato').classL
     alvoX = e.clientX; alvoY = e.clientY;
     if (!bolinha.classList.contains('ativa')) { x = alvoX; y = alvoY; bolinha.classList.add('ativa'); }
     bolinha.classList.toggle('sobre-link', !!e.target.closest('a, button, .projeto-card, .exp-linha img, .exp-linha video, select, input[type=range]'));
+    // na Revista ++ o cursor vira o "+" e no SePosicione vira as formas:
+    // em cima do card deles na aba Projetos e em toda a página do projeto
+    const card = e.target.closest('a.projeto-card');
+    const dentro = document.getElementById('projeto-expandido').classList.contains('ativa') && projetos[projetoAtualIndex].id;
+    const projeto = card ? card.getAttribute('href').slice(1) : (dentro || '');
+    bolinha.classList.toggle('modo-mais', projeto === 'maismais');
+    bolinha.classList.toggle('modo-forma', projeto === 'seposicione');
   }, { passive: true });
   document.documentElement.addEventListener('mouseleave', () => bolinha.classList.remove('ativa'));
   (function seguir() {

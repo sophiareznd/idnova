@@ -9,7 +9,7 @@
   <link rel="icon" type="image/svg+xml" href="imagens/favicon.svg">
   <link rel="icon" type="image/png" sizes="32x32" href="imagens/favicon-32.png">
   <link rel="apple-touch-icon" href="imagens/favicon-180.png">
-  <link rel="stylesheet" href="style.css?v=111">
+  <link rel="stylesheet" href="style.css?v=113">
   <script src="https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/page-flip.browser.js"></script>
   <!-- rolagem suave e "pesada" na aba Projetos e nos projetos -->
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
@@ -195,8 +195,12 @@
     <a class="cv-baixar" href="imagens/curriculo/Curriculo-Sophia-Rezende.pdf?v=2" download="Curriculo-Sophia-Rezende.pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span data-pt="Baixar PDF" data-en="Download PDF">Baixar PDF</span></a>
   </div>
 
-  <!-- cursor: um círculo rosa no lugar da seta do mouse (some em telas de toque) -->
-  <div class="cursor-bolinha" id="cursor-bolinha" aria-hidden="true"></div>
+  <!-- cursor: um círculo rosa no lugar da seta do mouse (some em telas de toque).
+       Na Revista ++ ele vira o "+" e no SePosicione vira as formas do projeto. -->
+  <div class="cursor-bolinha" id="cursor-bolinha" aria-hidden="true">
+    <svg class="cursor-mais" viewBox="0 0 145.53 143.19"><path d="M0,42.58h43.16V0h60.08v42.58h42.29v59.2h-42.29v41.41h-60.08v-41.41H0V42.58Z"/></svg>
+    <svg class="cursor-forma" viewBox="0 0 145.53 143.19"><rect x="11.72" y="82.89" width="117.5" height="60.3"/><rect y="37.13" width="90.51" height="85.68"/><rect x="39.63" y="14.84" width="105.9" height="100.88"/><rect x="13.96" width="88.48" height="79.97"/></svg>
+  </div>
 
   <div id="lightbox" onclick="fecharLightbox()">
     <button class="lightbox-seta lightbox-anterior" onclick="event.stopPropagation(); passarLightbox(-1)" aria-label="Imagem anterior">‹</button>
@@ -206,6 +210,6 @@
     <span class="lightbox-contador" id="lightbox-contador"></span>
   </div>
 
-  <script src="script.js?v=156"></script>
+  <script src="script.js?v=157"></script>
 </body>
 </html>
