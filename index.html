@@ -9,7 +9,7 @@
   <link rel="icon" type="image/svg+xml" href="imagens/favicon.svg">
   <link rel="icon" type="image/png" sizes="32x32" href="imagens/favicon-32.png">
   <link rel="apple-touch-icon" href="imagens/favicon-180.png">
-  <link rel="stylesheet" href="style.css?v=106">
+  <link rel="stylesheet" href="style.css?v=107">
   <script src="https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/page-flip.browser.js"></script>
   <!-- rolagem suave e "pesada" na aba Projetos e nos projetos -->
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
@@ -195,6 +195,9 @@
     <a class="cv-baixar" href="imagens/curriculo/Curriculo-Sophia-Rezende.pdf?v=2" download="Curriculo-Sophia-Rezende.pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span data-pt="Baixar PDF" data-en="Download PDF">Baixar PDF</span></a>
   </div>
 
+  <!-- cursor: a bolinha do "i" do Sophia segue o mouse (some em telas de toque) -->
+  <div class="cursor-bolinha" id="cursor-bolinha" aria-hidden="true"><svg viewBox="430.5 118.2 20 20"><path d="M441.07,137.42c5.66,0,8.08-5.86,8.08-10.71,0-4.25-2.62-7.48-7.07-7.48-7.08,0-10.52,5.86-10.52,12.33C431.56,135.8,437.63,137.42,441.07,137.42Z"/></svg></div>
+
   <div id="lightbox" onclick="fecharLightbox()">
     <button class="lightbox-seta lightbox-anterior" onclick="event.stopPropagation(); passarLightbox(-1)" aria-label="Imagem anterior">‹</button>
     <img id="lightbox-img" src="" alt="">
@@ -203,6 +206,6 @@
     <span class="lightbox-contador" id="lightbox-contador"></span>
   </div>
 
-  <script src="script.js?v=153"></script>
+  <script src="script.js?v=154"></script>
 </body>
 </html>

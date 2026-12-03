@@ -1546,3 +1546,43 @@ body.escuro .cv-btn:hover { color: #FF568D; }
 
 /* links com cor própria na descrição (ex.: o azul do site do Sinapse) ficam mais claros no escuro */
 body.escuro .exp-desc a { color: #8f96ff !important; }
+
+/* ── CURSOR ──
+   A bolinha do "i" do Sophia segue o mouse com um pequeno atraso. Ela é branca com mescla
+   "diferença" (como no site da CLOU): fica escura no fundo claro e inverte a cor em cima
+   das imagens. A seta normal do mouse continua aparecendo. */
+.cursor-bolinha {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 1000;
+  width: 22px;
+  height: 22px;
+  margin: -11px 0 0 -11px;
+  pointer-events: none;
+  mix-blend-mode: difference;
+  opacity: 0;
+  transition: opacity 0.3s ease, width 0.3s ease, height 0.3s ease, margin 0.3s ease;
+  will-change: transform;
+}
+
+.cursor-bolinha.ativa { opacity: 1; }
+
+/* em cima de links e botões a bolinha cresce um pouco */
+.cursor-bolinha.sobre-link {
+  width: 40px;
+  height: 40px;
+  margin: -20px 0 0 -20px;
+}
+
+.cursor-bolinha svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  fill: #fffffc;
+}
+
+@media (hover: none), (pointer: coarse) {
+  .cursor-bolinha { display: none; }
+}
+

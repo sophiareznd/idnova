@@ -1173,6 +1173,25 @@ addEventListener('resize', () => { if (document.getElementById('contato').classL
   });
 })();
 
+/* ── CURSOR ── a bolinha do "i" persegue o mouse (com atraso suave) */
+(function () {
+  const bolinha = document.getElementById('cursor-bolinha');
+  if (!bolinha || !matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+  let alvoX = -100, alvoY = -100, x = -100, y = -100;
+  addEventListener('mousemove', e => {
+    alvoX = e.clientX; alvoY = e.clientY;
+    if (!bolinha.classList.contains('ativa')) { x = alvoX; y = alvoY; bolinha.classList.add('ativa'); }
+    bolinha.classList.toggle('sobre-link', !!e.target.closest('a, button, .projeto-card, .exp-linha img, .exp-linha video, select, input[type=range]'));
+  }, { passive: true });
+  document.documentElement.addEventListener('mouseleave', () => bolinha.classList.remove('ativa'));
+  (function seguir() {
+    x += (alvoX - x) * 0.2;
+    y += (alvoY - y) * 0.2;
+    bolinha.style.transform = `translate(${x}px, ${y}px)`;
+    requestAnimationFrame(seguir);
+  })();
+})();
+
 atualizarBotaoModo();
 
 // abre a página do endereço atual (ou do ?p= que o 404.html mandou)
