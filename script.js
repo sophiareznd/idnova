@@ -303,8 +303,9 @@ const projetos = [
     descricao_en: 'Rebot is a beetleweight combat robot designed by my brother. Its weapon is a spinning blade mounted underneath the robot, built to take on the vertical spinners that dominate the category. The name is a pun he came up with: "rebote" (Portuguese for a snake\'s strike) + "robot", a nod to the way the robot attacks, like a striking snake.<br><br>From that idea, I built the project\'s visual identity around energy that is stored up and released all at once. The symbol is a viper coiled into a circle, jaws open, ready to strike. The circle refers to the weapon\'s rotating motion, and the faceted drawing gives the animal a mechanical look. I chose a wide, angular typeface reminiscent of machined parts.<br><br>The palette is minimal: black, white and a signal red. The black and white set the tone of a hazard label, and the red works like a warning sign. No noise and no extra lines, just a predator built to spin.<br><br>Want to know more about the robot? Visit its blog: <a href="https://rebot.spinup.fail" target="_blank" style="color:#0e1ae8;text-decoration:none;">rebot.spinup.fail</a>',
     imagens: [
       'imagens/projetos/rebot/video-faixa-logo.mp4',                 // faixa 1920x330 com o logo animado
-      // pôsteres + o robô em 3D ao lado, com a barra que monta e explode (rebot3d.js)
-      { robo3d: 'imagens/projetos/rebot/rebot.glb', imagem: 'imagens/projetos/rebot/rebot-posters-parede.jpg', proporcao: 2000 / 1215 },
+      'imagens/projetos/rebot/rebot-posters-parede.jpg',             // pôsteres
+      // o robô em 3D, num painel horizontal, com a barra que monta e explode (rebot3d.js)
+      { robo3d: 'imagens/projetos/rebot/rebot.glb', largura: 60 },
       { src: 'imagens/projetos/rebot/rebot-02.jpg', largura: 50 },     // símbolo
       'imagens/projetos/rebot/video-paleta.mp4',                     // cores
       { par: ['imagens/projetos/rebot/rebot-04.jpg', 'imagens/projetos/rebot/rebot-05.jpg', 'imagens/projetos/rebot/rebot-03.jpg'], largura: 100 },  // caneca, chaveiro, notebook
@@ -709,7 +710,7 @@ function renderizarExpandido() {
       container.appendChild(criarCarrossel(item, p.titulo));
       return;
     }
-    if (item.robo3d) {  // { robo3d: modelo.glb, video } = vídeo à esquerda e o robô em 3D à direita
+    if (item.robo3d) {  // { robo3d: modelo.glb, largura } = robô em 3D (com video/imagem, fica ao lado deles)
       container.appendChild(criarLinhaRobo(item, p.titulo, en));
       return;
     }
@@ -910,25 +911,32 @@ function criarLinhaRobo(item, titulo, en) {
   const linha = document.createElement('div');
   linha.className = 'exp-linha-robo';
   if (item.proporcao) linha.style.setProperty('--prop', item.proporcao);
-  let midia;
+  if (item.largura) {  // sozinho, num painel horizontal com a largura pedida
+    linha.classList.add('exp-robo-solo', 'exp-menor', 'exp-largura');
+    linha.style.setProperty('--largura', item.largura + '%');
+  }
+  let midia = null;
   if (item.video) {
     midia = document.createElement('video');
     midia.dataset.src = item.video;
     midia.muted = true; midia.loop = true; midia.playsInline = true; midia.preload = 'metadata';
     midia.dataset.arquivo = new URL(item.video, location.href).href;
     observadorVideos.observe(midia);
-  } else {
+  } else if (item.imagem) {
     midia = document.createElement('img');
     midia.src = item.imagem; midia.loading = 'lazy'; midia.alt = titulo;
   }
-  midia.addEventListener('click', () => abrirLightbox(midia));
   const caixa = document.createElement('div');
   caixa.className = 'robo3d';
-  linha.append(midia, caixa);
+  if (midia) {
+    midia.addEventListener('click', () => abrirLightbox(midia));
+    linha.append(midia);
+  }
+  linha.append(caixa);
   new IntersectionObserver((entradas, obs) => {
     if (!entradas[0].isIntersecting) return;
     obs.disconnect();
-    import('./rebot3d.js?v=2').then(m => m.criarRobo3D(caixa, {
+    import('./rebot3d.js?v=3').then(m => m.criarRobo3D(caixa, {
       glb: item.robo3d,
       rotulos: en
         ? { montar: 'Assemble', explodir: 'Explode', aria: 'Assemble and explode the robot' }

@@ -1731,6 +1731,8 @@ html.cursor-proprio * {
 }
 .exp-linha-robo video, .exp-linha-robo > img { flex: var(--prop, 1.418) 1 0; min-width: 0; height: auto; display: block; cursor: zoom-in; }
 .exp-linha-robo .robo3d { flex: 0.85 1 0; }
+/* sozinho: painel horizontal */
+.exp-robo-solo .robo3d { flex: 1 1 auto; aspect-ratio: 16 / 9; }
 .robo3d {
   position: relative;
   display: flex;
@@ -1787,5 +1789,7 @@ html.cursor-proprio * {
 @media (max-width: 700px) {
   .exp-linha-robo { flex-direction: column; }
   .exp-linha-robo .robo3d { flex: none; }
+  .exp-robo-solo { width: 100%; }
+  .exp-robo-solo .robo3d { aspect-ratio: 4 / 3; }
   .robo3d { aspect-ratio: 4 / 5; }
 }
