@@ -33,15 +33,28 @@ let homeMouseLiberado = false;  // vira true quando a pessoa mexe o mouse
 function iniciarHome() {
   const cena = document.getElementById('home-imagens');
   if (!homeEls.length) {
+    // a primeira capa baixa na hora (com prioridade); as outras só depois dela, uma de cada vez,
+    // para não disputarem a conexão com a primeira
     HOME_IMAGENS.forEach((src, i) => {
       const img = document.createElement('img');
-      img.src = src;
       img.alt = '';
       img.draggable = false;
-      if (i === 0) img.classList.add('visivel');
+      img.decoding = 'async';
+      if (i === 0) { img.src = src; img.fetchPriority = 'high'; img.classList.add('visivel'); }
+      else img.dataset.src = src;
       cena.appendChild(img);
       homeEls.push(img);
     });
+    const carregarProxima = () => {
+      const prox = homeEls.find(el => el.dataset.src);
+      if (!prox) return;
+      prox.addEventListener('load', carregarProxima, { once: true });
+      prox.addEventListener('error', carregarProxima, { once: true });
+      prox.src = prox.dataset.src;
+      prox.removeAttribute('data-src');
+    };
+    if (homeEls[0].complete) carregarProxima();
+    else homeEls[0].addEventListener('load', carregarProxima, { once: true });
     const mover = (x, y) => {
       if (!document.getElementById('home').classList.contains('ativa')) return;
       // a home sempre abre na primeira imagem (a amarela), não importa onde o mouse esteja;
@@ -71,6 +84,8 @@ function iniciarHome() {
 
 function mostrarImagemHome(i) {
   i = Math.max(0, Math.min(HOME_IMAGENS.length - 1, i));
+  // se a pessoa chegou numa capa que ainda não baixou, ela passa na frente da fila
+  if (homeEls[i] && homeEls[i].dataset.src) { homeEls[i].src = homeEls[i].dataset.src; homeEls[i].removeAttribute('data-src'); }
   if (i === homeAtual) return;
   homeEls[homeAtual].classList.remove('visivel');
   homeEls[i].classList.add('visivel');
@@ -95,7 +110,7 @@ function mostrarPagina(id) {
   ligarRolagemSuave(id === 'projetos' || id === 'projeto-expandido');
   if (id === 'contato') requestAnimationFrame(ajustarLacunas);
   // vídeos das capas só começam a baixar quando a aba Projetos é aberta
-  if (id === 'projetos') carregarAdiados(document.getElementById('projetos'));
+  if (id === 'projetos') document.querySelectorAll('#projetos video[data-src]').forEach(v => observadorCapas.observe(v));
 }
 
 const projetos = [
@@ -739,6 +754,7 @@ function renderizarExpandido() {
       img.src = src;
       img.alt = p.titulo;
       img.loading = 'lazy';
+      img.decoding = 'async';
       img.addEventListener('click', () => abrirLightbox(img));
       img.addEventListener('load', () => {
         img.style.flexGrow = img.naturalWidth / img.naturalHeight;
@@ -994,6 +1010,15 @@ function cvPosicao(estado, hover) {
   return innerHeight + 40;
 }
 
+// capas em vídeo da aba Projetos: cada uma só baixa quando está chegando perto da tela
+const observadorCapas = new IntersectionObserver(entradas => {
+  entradas.forEach(({ target: v, isIntersecting }) => {
+    if (!isIntersecting) return;
+    observadorCapas.unobserve(v);
+    if (v.dataset.src) { v.src = v.dataset.src; v.removeAttribute('data-src'); }
+  });
+}, { rootMargin: '600px 0px' });
+
 // troca data-src por src (arquivos que só devem baixar quando forem usados)
 function carregarAdiados(raiz) {
   raiz.querySelectorAll('[data-src]').forEach(el => {
@@ -1196,10 +1221,11 @@ const CURSOR_DO_PROJETO = {
   addEventListener('mousemove', e => {
     alvoX = e.clientX; alvoY = e.clientY;
     if (!bolinha.classList.contains('ativa')) { x = alvoX; y = alvoY; bolinha.classList.add('ativa'); }
-    bolinha.classList.toggle('sobre-link', !!e.target.closest('a, button, .projeto-card, .exp-linha img, .exp-linha video, select, input[type=range]'));
+    const alvo = e.target instanceof Element ? e.target : document.body;
+    bolinha.classList.toggle('sobre-link', !!alvo.closest('a, button, .projeto-card, .exp-linha img, .exp-linha video, select, input[type=range]'));
     // na Revista ++ o cursor vira o "+" e no SePosicione vira as formas:
     // em cima do card deles na aba Projetos e em toda a página do projeto
-    const card = e.target.closest('a.projeto-card');
+    const card = alvo.closest('a.projeto-card');
     const dentro = document.getElementById('projeto-expandido').classList.contains('ativa') && projetos[projetoAtualIndex].id;
     const projeto = card ? card.getAttribute('href').slice(1) : (dentro || '');
     const modoAtual = CURSOR_DO_PROJETO[projeto];
