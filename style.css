@@ -1548,8 +1548,8 @@ body.escuro .cv-btn:hover { color: #FF568D; }
 body.escuro .exp-desc a { color: #8f96ff !important; }
 
 /* ── CURSOR ──
-   Um círculo rosa no lugar da seta do mouse, com mescla "diferença" (como no site da CLOU):
-   a cor dele se inverte conforme o que está embaixo, então muda em cima das imagens. */
+   Um círculo rosa no lugar da seta do mouse. Com a mescla "multiplicar" a cor dele se mistura
+   com o que está embaixo, então muda em cima das imagens (como no site da CLOU). */
 .cursor-bolinha {
   position: fixed;
   top: 0;
@@ -1559,16 +1559,20 @@ body.escuro .exp-desc a { color: #8f96ff !important; }
   height: 12px;
   margin: -6px 0 0 -6px;
   border-radius: 50%;
-  /* com a mescla "diferença", esta cor (o inverso do rosa #FF568D) aparece rosa no fundo branco */
-  background: #00A972;
+  background: #FF568D;  /* o mesmo rosa do menu */
   pointer-events: none;
-  mix-blend-mode: difference;
+  /* "multiplicar": no branco fica exatamente o rosa do menu; em cima das imagens ele
+     escurece e muda de tom junto com elas (nunca fica verde, como ficava na "diferença") */
+  mix-blend-mode: multiply;
   opacity: 0;
   transition: opacity 0.3s ease, width 0.3s ease, height 0.3s ease, margin 0.3s ease;
   will-change: transform;
 }
 
 .cursor-bolinha.ativa { opacity: 1; }
+
+/* no modo escuro o "multiplicar" sumiria no fundo preto; "clarear" mantém o rosa visível */
+body.escuro .cursor-bolinha { mix-blend-mode: screen; }
 
 /* em cima de links e botões o círculo cresce um pouco */
 .cursor-bolinha.sobre-link {
