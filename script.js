@@ -94,35 +94,6 @@ function mostrarPagina(id) {
 
 const projetos = [
   {
-    id: 'cosmo',
-    titulo: 'Cosmo Font',
-    ano: '2025',
-    subtitulo: 'Tipografia inspirada em taças de coquetel',
-    subtitulo_en: 'A typeface inspired by cocktail glasses',
-    meta: [
-      { pt: 'Ano', en: 'Year', valor: '2025' },
-      { pt: 'Instituição', en: 'School', valor: 'ESPM São Paulo' },
-      { pt: 'Orientação', en: 'Advisor', valor: 'Leopoldo Leal' },
-      { pt: 'Créditos', en: 'Credits', valor: 'Sophia Rezende' }
-    ],
-    areas: 'Tipografia, editorial, branding',
-    areas_en: 'Typography, editorial, branding',
-    descricao: 'Cosmo é uma tipografia serifada condensada desenvolvida ao longo de um semestre inteiro, do estudo de princípios até a construção no Glyphs. O processo começou à mão, com muitos testes e explorações até a definição da direção formal, com orientação do designer tipográfico Leopoldo Leal.<br><br>A inspiração parte das taças de coquetel, traduzida em serifas alongadas, detalhes afiados e contraste médio. O resultado é uma fonte que une precisão geométrica e sofisticação.',
-    descricao_en: 'Cosmo is a condensed serif typeface developed over an entire semester, from studying principles to building it in Glyphs. The process started by hand, with many tests and explorations until the formal direction was defined, under the guidance of typographic designer Leopoldo Leal.<br><br>The inspiration comes from cocktail glasses, translated into elongated serifs, sharp details, and medium contrast. The result is a typeface that combines geometric precision and sophistication, applied to a fictional brand universe built especially for it.',
-    imagens: [
-      'imagens/projetos/cosmo/fotos-capa.jpg',
-      { comparar: ['imagens/projetos/cosmo/comparar-antes.jpg', 'imagens/projetos/cosmo/comparar-depois.jpg'] },
-      { src: 'imagens/projetos/cosmo/video-grade-frases.mp4', largura: 70 },
-      { par: ['imagens/projetos/cosmo/fotos-03.jpg', 'imagens/projetos/cosmo/fotos-04.jpg', 'imagens/projetos/cosmo/fotos-negroni.jpg'], largura: 100 },  // as 3 receitas
-      { src: 'imagens/projetos/cosmo/fotos-07.jpg', largura: 80 },
-      { src: 'imagens/projetos/cosmo/video-drinks-loop.mp4', largura: 50 },
-      { src: 'imagens/projetos/cosmo/fotos-cheers.jpg', largura: 70 },
-      { src: 'imagens/projetos/cosmo/fotos-02.jpg', largura: 80 },
-      { src: 'imagens/projetos/cosmo/video-construindo.mp4', largura: 50 },
-      { testador: true }
-    ]
-  },
-  {
     id: 'maismais',
     titulo: 'Revista ++',
     ano: '2025',
@@ -157,29 +128,32 @@ const projetos = [
     ]
   },
   {
-    id: 'kitkat',
-    titulo: 'KitKat Sugar Rush',
+    id: 'cosmo',
+    titulo: 'Cosmo Font',
     ano: '2025',
-    subtitulo: 'Linha de produtos ValueUp para a Nestlé',
-    subtitulo_en: 'ValueUp product line for Nestlé',
+    subtitulo: 'Tipografia inspirada em taças de coquetel',
+    subtitulo_en: 'A typeface inspired by cocktail glasses',
     meta: [
       { pt: 'Ano', en: 'Year', valor: '2025' },
       { pt: 'Instituição', en: 'School', valor: 'ESPM São Paulo' },
-      { pt: 'Orientação', en: 'Advisor', valor: 'Cláudia Weber' },
-      { pt: 'Créditos', en: 'Credits', valor: 'Ana Beatriz Gomes<br>Beatriz Sin<br>Fernanda Casagrande<br>Sophia Rezende' }
+      { pt: 'Orientação', en: 'Advisor', valor: 'Leopoldo Leal' },
+      { pt: 'Créditos', en: 'Credits', valor: 'Sophia Rezende' }
     ],
-    areas: 'Embalagem, branding',
-    areas_en: 'Packaging, branding',
-    descricao: 'KitKat Sugar Rush é uma linha de produto desenvolvida a partir de um briefing real da Nestlé, apresentado na ESPM. O desafio era criar uma linha ValueUp para o varejo com identidade visual voltada para a geração Z, respeitando as diretrizes e os valores da marca.<br><br>O conceito parte da adrenalina do açúcar como experiência sensorial: halftone, círculos vibrantes e fotografias reais das sobremesas criam um apelo visual imediato que equilibra energia e refinamento. O sistema se expande da embalagem individual ao tablete, ao PDV e à comunicação OOH.',
-    descricao_en: 'KitKat Sugar Rush is a product line developed from a real Nestlé brief presented at ESPM. The challenge was to create a ValueUp line for retail with a visual identity aimed at Generation Z, while respecting the brand\'s guidelines and values.<br><br>The concept stems from the adrenaline of sugar as a sensory experience: halftone patterns, vibrant circles, and real photographs of the desserts create immediate visual appeal that balances energy and refinement. The system expands from individual packaging to the tablet, POS, and OOH communication.',
+    areas: 'Tipografia, editorial, branding',
+    areas_en: 'Typography, editorial, branding',
+    descricao: 'Cosmo é uma tipografia serifada condensada desenvolvida ao longo de um semestre inteiro, do estudo de princípios até a construção no Glyphs. O processo começou à mão, com muitos testes e explorações até a definição da direção formal, com orientação do designer tipográfico Leopoldo Leal.<br><br>A inspiração parte das taças de coquetel, traduzida em serifas alongadas, detalhes afiados e contraste médio. O resultado é uma fonte que une precisão geométrica e sofisticação.',
+    descricao_en: 'Cosmo is a condensed serif typeface developed over an entire semester, from studying principles to building it in Glyphs. The process started by hand, with many tests and explorations until the formal direction was defined, under the guidance of typographic designer Leopoldo Leal.<br><br>The inspiration comes from cocktail glasses, translated into elongated serifs, sharp details, and medium contrast. The result is a typeface that combines geometric precision and sophistication, applied to a fictional brand universe built especially for it.',
     imagens: [
-      'imagens/projetos/kitkat/fotos-01.jpg',
-      'imagens/projetos/kitkat/fotos-02.jpg',
-      { src: 'imagens/projetos/kitkat/video-sugar-rush-quadrado.mp4', largura: 66.67 },
-      'imagens/projetos/kitkat/fotos-06.jpg',
-      'imagens/projetos/kitkat/fotos-07.jpg',
-      'imagens/projetos/kitkat/fotos-08.jpg',
-      'imagens/projetos/kitkat/fotos-03.jpg'
+      'imagens/projetos/cosmo/fotos-capa.jpg',
+      { comparar: ['imagens/projetos/cosmo/comparar-antes.jpg', 'imagens/projetos/cosmo/comparar-depois.jpg'] },
+      { src: 'imagens/projetos/cosmo/video-grade-frases.mp4', largura: 70 },
+      { par: ['imagens/projetos/cosmo/fotos-03.jpg', 'imagens/projetos/cosmo/fotos-04.jpg', 'imagens/projetos/cosmo/fotos-negroni.jpg'], largura: 100 },  // as 3 receitas
+      { src: 'imagens/projetos/cosmo/fotos-07.jpg', largura: 80 },
+      { src: 'imagens/projetos/cosmo/video-drinks-loop.mp4', largura: 50 },
+      { src: 'imagens/projetos/cosmo/fotos-cheers.jpg', largura: 70 },
+      { src: 'imagens/projetos/cosmo/fotos-02.jpg', largura: 80 },
+      { src: 'imagens/projetos/cosmo/video-construindo.mp4', largura: 50 },
+      { testador: true }
     ]
   },
   {
@@ -215,6 +189,32 @@ const projetos = [
     ]
   },
   {
+    id: 'kitkat',
+    titulo: 'KitKat Sugar Rush',
+    ano: '2025',
+    subtitulo: 'Linha de produtos ValueUp para a Nestlé',
+    subtitulo_en: 'ValueUp product line for Nestlé',
+    meta: [
+      { pt: 'Ano', en: 'Year', valor: '2025' },
+      { pt: 'Instituição', en: 'School', valor: 'ESPM São Paulo' },
+      { pt: 'Orientação', en: 'Advisor', valor: 'Cláudia Weber' },
+      { pt: 'Créditos', en: 'Credits', valor: 'Ana Beatriz Gomes<br>Beatriz Sin<br>Fernanda Casagrande<br>Sophia Rezende' }
+    ],
+    areas: 'Embalagem, branding',
+    areas_en: 'Packaging, branding',
+    descricao: 'KitKat Sugar Rush é uma linha de produto desenvolvida a partir de um briefing real da Nestlé, apresentado na ESPM. O desafio era criar uma linha ValueUp para o varejo com identidade visual voltada para a geração Z, respeitando as diretrizes e os valores da marca.<br><br>O conceito parte da adrenalina do açúcar como experiência sensorial: halftone, círculos vibrantes e fotografias reais das sobremesas criam um apelo visual imediato que equilibra energia e refinamento. O sistema se expande da embalagem individual ao tablete, ao PDV e à comunicação OOH.',
+    descricao_en: 'KitKat Sugar Rush is a product line developed from a real Nestlé brief presented at ESPM. The challenge was to create a ValueUp line for retail with a visual identity aimed at Generation Z, while respecting the brand\'s guidelines and values.<br><br>The concept stems from the adrenaline of sugar as a sensory experience: halftone patterns, vibrant circles, and real photographs of the desserts create immediate visual appeal that balances energy and refinement. The system expands from individual packaging to the tablet, POS, and OOH communication.',
+    imagens: [
+      'imagens/projetos/kitkat/fotos-01.jpg',
+      'imagens/projetos/kitkat/fotos-02.jpg',
+      { src: 'imagens/projetos/kitkat/video-sugar-rush-quadrado.mp4', largura: 66.67 },
+      'imagens/projetos/kitkat/fotos-06.jpg',
+      'imagens/projetos/kitkat/fotos-07.jpg',
+      'imagens/projetos/kitkat/fotos-08.jpg',
+      'imagens/projetos/kitkat/fotos-03.jpg'
+    ]
+  },
+  {
     id: 'sinapse',
     titulo: 'Sinapse',
     ano: '2026',
@@ -239,28 +239,6 @@ const projetos = [
       'imagens/projetos/sinapse/foto-metro.jpg',
       { src: 'imagens/projetos/sinapse/video-parede.mp4', largura: 35 },
       'imagens/projetos/sinapse/video-site.mp4'
-    ]
-  },
-  {
-    id: 'anjos',
-    titulo: 'Anjos e Fadas',
-    ano: '2026–atualmente',
-    subtitulo: 'Social media voluntária para uma organização de proteção animal',
-    subtitulo_en: 'Volunteer social media for an animal protection organization',
-    meta: [
-      { pt: 'Ano', en: 'Year', valor: '2026–atualmente', valor_en: '2026–present' },
-      { pt: 'Créditos', en: 'Credits', valor: 'Sophia Rezende' },
-      { pt: 'Instituição', en: 'Organization', valor: 'Abrigo Anjos e Fadas', valor_en: 'Anjos e Fadas Shelter' }
-    ],
-    areas: 'Social media, design digital, comunicação',
-    areas_en: 'Social media, digital design, communication',
-    descricao: 'Anjos & Fadas é uma organização independente de proteção animal localizada no Brooklin, em São Paulo. Como social media voluntária, desenvolvo peças digitais voltadas para divulgação, campanhas de adoção, arrecadação e fortalecimento da presença online da instituição.<br><br>O trabalho parte da identidade visual já existente e busca criar uma comunicação consistente e afetiva, capaz de engajar o público e ampliar o alcance da causa.',
-    descricao_en: 'Anjos & Fadas is an independent animal protection organization located in Brooklin, São Paulo. As a volunteer social media designer, I develop digital pieces for outreach, adoption campaigns, fundraising, and strengthening the institution\'s online presence.<br><br>The work builds on the existing visual identity and aims to create consistent and affective communication, capable of engaging the audience and broadening the reach of the cause.',
-    imagens: [
-      'imagens/projetos/anjosefadas/fotos-01.jpg',
-      'imagens/projetos/anjosefadas/fotos-02.jpg',
-      'imagens/projetos/anjosefadas/fotos-03.jpg',
-      'imagens/projetos/anjosefadas/fotos-04.jpg'
     ]
   },
   {
@@ -309,6 +287,28 @@ const projetos = [
       { par: ['imagens/projetos/rebot/rebot-04.jpg', 'imagens/projetos/rebot/rebot-05.jpg', 'imagens/projetos/rebot/rebot-03.jpg'], largura: 100 },  // caneca, chaveiro, notebook
       'imagens/projetos/rebot/rebot-01.jpg',                         // logo
       { src: 'imagens/projetos/rebot/rebot-06.jpg', largura: 40 }      // adesivos
+    ]
+  },
+  {
+    id: 'anjos',
+    titulo: 'Anjos e Fadas',
+    ano: '2026–atualmente',
+    subtitulo: 'Social media voluntária para uma organização de proteção animal',
+    subtitulo_en: 'Volunteer social media for an animal protection organization',
+    meta: [
+      { pt: 'Ano', en: 'Year', valor: '2026–atualmente', valor_en: '2026–present' },
+      { pt: 'Créditos', en: 'Credits', valor: 'Sophia Rezende' },
+      { pt: 'Instituição', en: 'Organization', valor: 'Abrigo Anjos e Fadas', valor_en: 'Anjos e Fadas Shelter' }
+    ],
+    areas: 'Social media, design digital, comunicação',
+    areas_en: 'Social media, digital design, communication',
+    descricao: 'Anjos & Fadas é uma organização independente de proteção animal localizada no Brooklin, em São Paulo. Como social media voluntária, desenvolvo peças digitais voltadas para divulgação, campanhas de adoção, arrecadação e fortalecimento da presença online da instituição.<br><br>O trabalho parte da identidade visual já existente e busca criar uma comunicação consistente e afetiva, capaz de engajar o público e ampliar o alcance da causa.',
+    descricao_en: 'Anjos & Fadas is an independent animal protection organization located in Brooklin, São Paulo. As a volunteer social media designer, I develop digital pieces for outreach, adoption campaigns, fundraising, and strengthening the institution\'s online presence.<br><br>The work builds on the existing visual identity and aims to create consistent and affective communication, capable of engaging the audience and broadening the reach of the cause.',
+    imagens: [
+      'imagens/projetos/anjosefadas/fotos-01.jpg',
+      'imagens/projetos/anjosefadas/fotos-02.jpg',
+      'imagens/projetos/anjosefadas/fotos-03.jpg',
+      'imagens/projetos/anjosefadas/fotos-04.jpg'
     ]
   },
   {
