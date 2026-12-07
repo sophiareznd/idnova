@@ -127,12 +127,9 @@ const projetos = [
       { pt: 'Créditos', en: 'Credits', valor: 'Dara Mielnik<br>Fernanda Casagrande<br>Gabriela Nacif<br>Juliana Nakashima<br>Sophia Rezende' },
       { pt: 'Orientação', en: 'Advisor', valor: 'Marise De Chirico' }
     ],
-    // reconhecimentos: último item do "Sobre o projeto", com foto ao lado (imagem: null = espaço reservado)
+    // reconhecimento: último item do "Sobre o projeto", com a foto quadrada ao lado
     reconhecimentos: [
-      { imagem: null, titulo: 'Mostra Estudantil', titulo_en: 'Student Exhibition',
-        texto: 'Evento que seleciona os melhores projetos de cada semestre do curso de Design da ESPM',
-        texto_en: 'Event that selects the best projects from each semester of the Design course at ESPM',
-        ano: '2025' }
+      { imagem: 'imagens/projetos/maismais/mostra.jpg', valor: 'Mostra Estudantil ESPM', valor_en: 'ESPM Student Exhibition' }
     ],
     areas: 'Editorial, branding, marketing, design de identidade',
     areas_en: 'Editorial, branding, marketing, identity design',
@@ -254,12 +251,9 @@ const projetos = [
       { pt: 'Orientação', en: 'Advisor', valor: 'Danilo Cid' },
       { pt: 'Créditos', en: 'Credits', valor: 'Ana Beatriz Gomes<br>Beatriz Sin<br>Dara Mielnik<br>Fernanda Casagrande<br>Gabriela Nacif<br>Juliana Nakashima<br>Sophia Rezende' }
     ],
-    // reconhecimentos: último item do "Sobre o projeto", com foto ao lado (imagem: null = espaço reservado)
+    // reconhecimento: último item do "Sobre o projeto", com a foto quadrada ao lado
     reconhecimentos: [
-      { imagem: null, titulo: 'Mostra Estudantil', titulo_en: 'Student Exhibition',
-        texto: 'Evento que seleciona os melhores projetos de cada semestre do curso de Design da ESPM',
-        texto_en: 'Event that selects the best projects from each semester of the Design course at ESPM',
-        ano: '2026' }
+      { imagem: 'imagens/projetos/sinapse/mostra.jpg', valor: 'Mostra Estudantil ESPM', valor_en: 'ESPM Student Exhibition' }
     ],
     areas: 'Web design, design de experiência, design de informação',
     areas_en: 'Web design, experience design, information design',
@@ -695,19 +689,15 @@ function renderizarExpandido() {
   document.getElementById('exp-meta').innerHTML = [0, 1]
     .map(col => `<dl>${meta.filter((_, i) => i % 2 === col).map(grupo).join('')}</dl>`)
     .join('');
-  // reconhecimentos: foto à esquerda; nome, texto e ano à direita
+  // reconhecimento: foto quadrada ao lado do mesmo "Reconhecimento / Mostra Estudantil ESPM" de antes
   const recs = p.reconhecimentos || [];
   const caixaRec = document.getElementById('exp-reconhecimentos');
   caixaRec.hidden = !recs.length;
-  caixaRec.innerHTML = recs.length ? `<h3>${en ? 'Recognition' : 'Reconhecimentos'}</h3>` + recs.map(r => `
+  caixaRec.innerHTML = recs.map(r => `
     <div class="exp-rec">
-      ${r.imagem ? `<img class="exp-rec-foto" src="${r.imagem}" alt="" loading="lazy">` : '<div class="exp-rec-foto exp-rec-vazia" aria-hidden="true"></div>'}
-      <div class="exp-rec-texto">
-        <strong>${en ? r.titulo_en : r.titulo}</strong>
-        <p>${en ? r.texto_en : r.texto}</p>
-        <span>${r.ano}</span>
-      </div>
-    </div>`).join('') : '';
+      <img class="exp-rec-foto" src="${r.imagem}" alt="${en ? r.valor_en : r.valor}" loading="lazy">
+      <dl><div><dt>${en ? 'Recognition' : 'Reconhecimento'}</dt><dd>${en && r.valor_en ? r.valor_en : r.valor}</dd></div></dl>
+    </div>`).join('');
 
   // imagens: string = largura total, array = par lado a lado,
   // { src, menor: true } = menor e alinhada à esquerda; .mp4 vira vídeo em loop;
