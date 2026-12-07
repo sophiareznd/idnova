@@ -124,9 +124,15 @@ const projetos = [
     meta: [
       { pt: 'Ano', en: 'Year', valor: '2025' },
       { pt: 'Instituição', en: 'School', valor: 'ESPM São Paulo' },
-      { pt: 'Reconhecimento', en: 'Recognition', valor: 'Mostra Estudantil ESPM', valor_en: 'ESPM Student Exhibition' },
       { pt: 'Créditos', en: 'Credits', valor: 'Dara Mielnik<br>Fernanda Casagrande<br>Gabriela Nacif<br>Juliana Nakashima<br>Sophia Rezende' },
       { pt: 'Orientação', en: 'Advisor', valor: 'Marise De Chirico' }
+    ],
+    // reconhecimentos: último item do "Sobre o projeto", com foto ao lado (imagem: null = espaço reservado)
+    reconhecimentos: [
+      { imagem: null, titulo: 'Mostra Estudantil', titulo_en: 'Student Exhibition',
+        texto: 'Evento que seleciona os melhores projetos de cada semestre do curso de Design da ESPM',
+        texto_en: 'Event that selects the best projects from each semester of the Design course at ESPM',
+        ano: '2025' }
     ],
     areas: 'Editorial, branding, marketing, design de identidade',
     areas_en: 'Editorial, branding, marketing, identity design',
@@ -246,8 +252,14 @@ const projetos = [
       { pt: 'Ano', en: 'Year', valor: '2026' },
       { pt: 'Instituição', en: 'School', valor: 'ESPM São Paulo' },
       { pt: 'Orientação', en: 'Advisor', valor: 'Danilo Cid' },
-      { pt: 'Reconhecimento', en: 'Recognition', valor: 'Mostra Estudantil ESPM', valor_en: 'ESPM Student Exhibition' },
       { pt: 'Créditos', en: 'Credits', valor: 'Ana Beatriz Gomes<br>Beatriz Sin<br>Dara Mielnik<br>Fernanda Casagrande<br>Gabriela Nacif<br>Juliana Nakashima<br>Sophia Rezende' }
+    ],
+    // reconhecimentos: último item do "Sobre o projeto", com foto ao lado (imagem: null = espaço reservado)
+    reconhecimentos: [
+      { imagem: null, titulo: 'Mostra Estudantil', titulo_en: 'Student Exhibition',
+        texto: 'Evento que seleciona os melhores projetos de cada semestre do curso de Design da ESPM',
+        texto_en: 'Event that selects the best projects from each semester of the Design course at ESPM',
+        ano: '2026' }
     ],
     areas: 'Web design, design de experiência, design de informação',
     areas_en: 'Web design, experience design, information design',
@@ -683,6 +695,19 @@ function renderizarExpandido() {
   document.getElementById('exp-meta').innerHTML = [0, 1]
     .map(col => `<dl>${meta.filter((_, i) => i % 2 === col).map(grupo).join('')}</dl>`)
     .join('');
+  // reconhecimentos: foto à esquerda; nome, texto e ano à direita
+  const recs = p.reconhecimentos || [];
+  const caixaRec = document.getElementById('exp-reconhecimentos');
+  caixaRec.hidden = !recs.length;
+  caixaRec.innerHTML = recs.length ? `<h3>${en ? 'Recognition' : 'Reconhecimentos'}</h3>` + recs.map(r => `
+    <div class="exp-rec">
+      ${r.imagem ? `<img class="exp-rec-foto" src="${r.imagem}" alt="" loading="lazy">` : '<div class="exp-rec-foto exp-rec-vazia" aria-hidden="true"></div>'}
+      <div class="exp-rec-texto">
+        <strong>${en ? r.titulo_en : r.titulo}</strong>
+        <p>${en ? r.texto_en : r.texto}</p>
+        <span>${r.ano}</span>
+      </div>
+    </div>`).join('') : '';
 
   // imagens: string = largura total, array = par lado a lado,
   // { src, menor: true } = menor e alinhada à esquerda; .mp4 vira vídeo em loop;

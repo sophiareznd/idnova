@@ -1071,6 +1071,54 @@ html.lenis, html.lenis body { height: auto; }
   color: #FF568D;
 }
 
+/* reconhecimentos: último bloco do "Sobre o projeto", com foto ao lado */
+.exp-reconhecimentos {
+  margin-top: 32px;
+  padding-top: 20px;
+  border-top: 1px solid #d6d6d6;
+}
+.exp-reconhecimentos[hidden] { display: none; }
+.exp-reconhecimentos h3 {
+  font-size: 13px;
+  line-height: 20px;
+  font-weight: normal;
+  color: #888;
+  margin-bottom: 16px;
+}
+.exp-rec {
+  display: grid;
+  grid-template-columns: 132px 1fr;
+  gap: 20px;
+  align-items: stretch;
+}
+.exp-rec + .exp-rec { margin-top: 20px; }
+.exp-rec-foto {
+  width: 132px;
+  aspect-ratio: 9 / 10;
+  object-fit: cover;
+  border-radius: 10px;
+  display: block;
+}
+/* espaço reservado até a foto chegar */
+.exp-rec-vazia {
+  background:
+    linear-gradient(135deg, transparent 49.6%, #d6d6d6 49.6%, #d6d6d6 50.4%, transparent 50.4%),
+    linear-gradient(45deg, transparent 49.6%, #d6d6d6 49.6%, #d6d6d6 50.4%, transparent 50.4%),
+    #f1f1f1;
+}
+.exp-rec-texto {
+  display: flex;
+  flex-direction: column;
+  font-size: 13px;
+  line-height: 18px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #222;
+}
+.exp-rec-texto strong { font-weight: normal; margin-bottom: 4px; }
+.exp-rec-texto p { margin: 0; }
+.exp-rec-texto span { margin-top: auto; padding-top: 16px; }
+
 .exp-nav {
   grid-column: 1 / -1;
   /* anterior à esquerda, "voltar ao topo" exatamente no meio, próximo à direita */
@@ -1543,9 +1591,11 @@ body.escuro .exp-olho,
 body.escuro .testador-amostra,
 body.escuro .testador-controles b,
 body.escuro .exp-meta dd,
+body.escuro .exp-rec-texto,
 body.escuro .exp-nav-link { color: #ececec; }
 body.escuro .card-desc,
 body.escuro .exp-meta dt,
+body.escuro .exp-reconhecimentos h3,
 body.escuro .testador-controles label,
 body.escuro .revista-dica { color: #9a9a9a; }
 body.escuro .exp-subtitulo,
@@ -1554,6 +1604,7 @@ body.escuro .exp-tags li { color: #c4c4c4; background: #2a2a2a; }
 body.escuro .exp-about-btn { color: #ececec; background: rgba(48, 48, 48, 0.9); }
 body.escuro .exp-about-btn:hover { background: rgba(70, 70, 70, 0.95); }
 body.escuro .testador-campo input { color: #ececec; background: #1d1d1d; }
+body.escuro .exp-reconhecimentos,
 body.escuro .exp-meta,
 body.escuro .exp-nav { border-top-color: #333; }
 body.escuro .exp-revista { background: #141414; }
@@ -1801,3 +1852,5 @@ html.cursor-proprio .robo3d input[type=range] { cursor: pointer !important; }
   .exp-robo-solo .robo3d { aspect-ratio: 4 / 3; }
   .robo3d { aspect-ratio: 4 / 5; }
 }
+
+body.escuro .exp-rec-vazia { background: linear-gradient(135deg, transparent 49.6%, #3a3a3a 49.6%, #3a3a3a 50.4%, transparent 50.4%), linear-gradient(45deg, transparent 49.6%, #3a3a3a 49.6%, #3a3a3a 50.4%, transparent 50.4%), #222; }
