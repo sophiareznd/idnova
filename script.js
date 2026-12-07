@@ -129,7 +129,9 @@ const projetos = [
     ],
     // reconhecimento: último item do "Sobre o projeto", com a foto quadrada ao lado
     reconhecimentos: [
-      { imagem: 'imagens/projetos/maismais/mostra.jpg', valor: 'Mostra Estudantil ESPM', valor_en: 'ESPM Student Exhibition' }
+      { imagem: 'imagens/projetos/maismais/mostra.jpg', valor: 'Mostra Estudantil ESPM', valor_en: 'ESPM Student Exhibition',
+        texto: 'Premiação do curso de Design ESPM que seleciona os melhores trabalhos acadêmicos do ano',
+        texto_en: 'An award from the ESPM Design program that selects the best academic projects of the year' }
     ],
     areas: 'Editorial, branding, marketing, design de identidade',
     areas_en: 'Editorial, branding, marketing, identity design',
@@ -253,7 +255,9 @@ const projetos = [
     ],
     // reconhecimento: último item do "Sobre o projeto", com a foto quadrada ao lado
     reconhecimentos: [
-      { imagem: 'imagens/projetos/sinapse/mostra.jpg', valor: 'Mostra Estudantil ESPM', valor_en: 'ESPM Student Exhibition' }
+      { imagem: 'imagens/projetos/sinapse/mostra.jpg', valor: 'Mostra Estudantil ESPM', valor_en: 'ESPM Student Exhibition',
+        texto: 'Premiação do curso de Design ESPM que seleciona os melhores trabalhos acadêmicos do ano',
+        texto_en: 'An award from the ESPM Design program that selects the best academic projects of the year' }
     ],
     areas: 'Web design, design de experiência, design de informação',
     areas_en: 'Web design, experience design, information design',
@@ -696,7 +700,7 @@ function renderizarExpandido() {
   caixaRec.innerHTML = recs.map(r => `
     <div class="exp-rec">
       <img class="exp-rec-foto" src="${r.imagem}" alt="${en ? r.valor_en : r.valor}" loading="lazy">
-      <dl><div><dt>${en ? 'Recognition' : 'Reconhecimento'}</dt><dd>${en && r.valor_en ? r.valor_en : r.valor}</dd></div></dl>
+      <dl><div><dt>${en ? 'Recognition' : 'Reconhecimento'}</dt><dd>${en && r.valor_en ? r.valor_en : r.valor}</dd>${r.texto ? `<dd class="exp-rec-desc">${en ? r.texto_en : r.texto}</dd>` : ''}</div></dl>
     </div>`).join('');
 
   // imagens: string = largura total, array = par lado a lado,

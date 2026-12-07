@@ -1090,6 +1090,7 @@ html.lenis, html.lenis body { height: auto; }
 }
 .exp-rec dt { font-size: 13px; line-height: 20px; color: #888; }
 .exp-rec dd { font-size: 15px; line-height: 20px; color: #222; }
+.exp-rec dd.exp-rec-desc { font-size: 13px; line-height: 18px; color: #666; margin-top: 6px; }
 
 .exp-nav {
   grid-column: 1 / -1;
@@ -1568,6 +1569,7 @@ body.escuro .exp-nav-link { color: #ececec; }
 body.escuro .card-desc,
 body.escuro .exp-meta dt,
 body.escuro .exp-rec dt,
+body.escuro .exp-rec dd.exp-rec-desc,
 body.escuro .testador-controles label,
 body.escuro .revista-dica { color: #9a9a9a; }
 body.escuro .exp-subtitulo,
