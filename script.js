@@ -950,7 +950,31 @@ function alternarAbout() {
   const secao = document.getElementById('projeto-expandido');
   const aberto = secao.classList.toggle('about-aberto');
   secao.querySelector('.exp-about-icone').textContent = aberto ? '×' : '+';
+  sincronizarAbout();
 }
+
+/* O texto do "Sobre o projeto" fica parado ao lado das imagens numa caixa da altura da tela.
+   Quando ele é maior que a caixa, rola junto com a página: no fim das imagens o texto também
+   chegou ao fim, e o Ano, Orientação, Créditos etc. aparecem. Se a página quase não tem o que
+   rolar, a rodinha do mouse em cima do texto rola a própria caixa. */
+function sincronizarAbout() {
+  const caixa = document.querySelector('.exp-about-inner');
+  const corpo = document.getElementById('exp-corpo');
+  if (!caixa || !corpo || getComputedStyle(caixa).position !== 'sticky') return;
+  const sobra = caixa.scrollHeight - caixa.clientHeight;  // quanto do texto não cabe
+  const r = corpo.getBoundingClientRect();
+  const percurso = r.height - caixa.clientHeight;          // quanto a caixa anda grudada na tela
+  if (percurso < 200) {
+    caixa.setAttribute('data-lenis-prevent', '');
+    return;
+  }
+  caixa.removeAttribute('data-lenis-prevent');
+  if (sobra <= 0) return;
+  const progresso = Math.min(1, Math.max(0, (72 - r.top) / percurso));
+  caixa.scrollTop = progresso * sobra;
+}
+window.addEventListener('scroll', sincronizarAbout, { passive: true });
+window.addEventListener('resize', sincronizarAbout);
 
 // avisa o leitor da revista quando a coluna de imagens muda de largura
 document.getElementById('exp-corpo').addEventListener('transitionend', e => {
