@@ -293,7 +293,7 @@ const projetos = [
     imagens: [
       'imagens/projetos/emilie/video-faixa-fina.mp4',
       'imagens/projetos/emilie/fotos-01.jpg',
-      { src: 'imagens/projetos/emilie/video-mockup-ponto-recorte.mp4', largura: 60 },
+      { src: 'imagens/projetos/emilie/video-mockup-ponto-recorte.mp4', largura: 60, velocidade: 1.2 },
       'imagens/projetos/emilie/artes-02.jpg',
       'imagens/projetos/emilie/artes-05.jpg',
       'imagens/projetos/emilie/certificados.jpg'  // certificados Portfólio Ouro
@@ -768,6 +768,7 @@ function renderizarExpandido() {
         linha.style.setProperty('--largura', item.largura + '%');
       }
     }
+    const velocidade = item.velocidade;  // { src, velocidade: 1.2 } = vídeo tocando mais rápido
     if (item.par || item.src) item = item.par || item.src;
     [].concat(item).forEach(src => {
       if (src.endsWith('.mp4')) {
@@ -778,6 +779,13 @@ function renderizarExpandido() {
         video.playsInline = true;
         video.preload = 'metadata';
         observadorVideos.observe(video);
+        if (velocidade) {
+          video.dataset.velocidade = velocidade;
+          const acelerar = () => { video.defaultPlaybackRate = video.playbackRate = velocidade; };
+          acelerar();
+          video.addEventListener('loadedmetadata', acelerar);
+          video.addEventListener('play', acelerar);
+        }
         // controles (pausar, barra de tempo) só aparecem com o mouse em cima; no celular, ao tocar
         video.addEventListener('mouseenter', () => { video.controls = true; });
         video.addEventListener('mouseleave', () => { video.controls = false; });
@@ -1165,6 +1173,9 @@ function mostrarLightbox() {
   if (eVideo) {
     img.removeAttribute('src');
     if (video.src !== arquivo) video.src = arquivo;
+    // mesma velocidade do vídeo na página (ex.: ponto de ônibus do Emilie em 1.2x)
+    const original = [...document.querySelectorAll('#exp-imagens video[data-velocidade]')].find(v => v.dataset.arquivo === arquivo);
+    video.defaultPlaybackRate = video.playbackRate = original ? Number(original.dataset.velocidade) : 1;
     video.play().catch(() => {});
   } else {
     video.pause();
