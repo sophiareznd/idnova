@@ -315,7 +315,8 @@ const projetos = [
       'imagens/projetos/rebot/video-faixa-logo.mp4',                 // faixa 1920x330 com o logo animado
       'imagens/projetos/rebot/rebot-posters-parede.jpg',             // pôsteres
       // o robô em 3D, num painel horizontal, com a barra que monta e explode (rebot3d.js)
-      { robo3d: 'imagens/projetos/rebot/rebot.glb', largura: 60 },
+      { robo3d: 'imagens/projetos/rebot/rebot.glb', largura: 60, legenda: 'Arraste para girar, role para dar zoom e use a barra para explodir o robô', legenda_en: 'Drag to rotate, scroll to zoom, and use the slider to explode the robot',
+        legenda_toque: 'Arraste para girar, use dois dedos para dar zoom e a barra para explodir o robô', legenda_toque_en: 'Drag to rotate, pinch to zoom, and use the slider to explode the robot' },
       { src: 'imagens/projetos/rebot/rebot-02.jpg', largura: 50 },     // símbolo
       'imagens/projetos/rebot/video-paleta.mp4',                     // cores
       { par: ['imagens/projetos/rebot/rebot-04.jpg', 'imagens/projetos/rebot/rebot-05.jpg', 'imagens/projetos/rebot/rebot-03.jpg'], largura: 100 },  // caneca, chaveiro, notebook
@@ -730,7 +731,17 @@ function renderizarExpandido() {
       return;
     }
     if (item.robo3d) {  // { robo3d: modelo.glb, largura } = robô em 3D (com video/imagem, fica ao lado deles)
-      container.appendChild(criarLinhaRobo(item, p.titulo, en));
+      const linhaRobo = criarLinhaRobo(item, p.titulo, en);
+      if (legenda) {  // mesma legenda cinza à direita do selo do Me Contaram
+        const bloco = document.createElement('div');
+        bloco.className = 'exp-com-legenda';
+        const texto = document.createElement('p');
+        texto.className = 'exp-legenda';
+        const toque = matchMedia('(pointer: coarse)').matches && item.legenda_toque;  // no celular o zoom é com dois dedos
+        texto.textContent = toque ? (en && item.legenda_toque_en ? item.legenda_toque_en : item.legenda_toque) : legenda;
+        bloco.append(linhaRobo, texto);
+        container.appendChild(bloco);
+      } else container.appendChild(linhaRobo);
       return;
     }
     if (item.testador) {  // { testador: true } = campo para escrever com a fonte Cosmo
