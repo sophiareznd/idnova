@@ -212,7 +212,7 @@ const projetos = [
       'imagens/projetos/mecontaram/mc-08.jpg',
       'imagens/projetos/mecontaram/mc-09.jpg',
       { src: 'imagens/projetos/mecontaram/mc-10.jpg', largura: 50 },
-      { par: ['imagens/projetos/mecontaram/mc-11.jpg', 'imagens/projetos/mecontaram/mc-11-2.jpg'], largura: 60, legenda: 'Selo de loja verificada pelo Me Contaram', legenda_en: 'Seal for stores verified by Me Contaram' },
+      { par: ['imagens/projetos/mecontaram/mc-11.jpg', 'imagens/projetos/mecontaram/mc-11-2.jpg'], largura: 60, legenda: 'Selo de loja verificada pelo\nMe Contaram', legenda_en: 'Seal for stores verified by\nMe Contaram' },
       { sequencia: ['imagens/projetos/mecontaram/mc-12.mp4', 'imagens/projetos/mecontaram/mc-13.mp4'] }  // lado a lado; o segundo só toca depois do primeiro
     ]
   },
