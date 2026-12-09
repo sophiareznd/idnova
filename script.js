@@ -497,6 +497,8 @@ function prepararOlhos() {
    O GitHub Pages não conhece esses caminhos e entrega o 404.html, que volta para cá
    com o caminho em ?p=...; aqui ele é lido e a página certa é aberta. */
 const TITULO_SITE = 'Sophia Rezende';
+// o site de teste mora em sophiareznd.github.io/idnova: todos os endereços ganham esse começo
+const BASE = '/idnova';
 const ROTA_DA_PAGINA = { home: '/', projetos: '/projetos', sobre: '/sobre', contato: '/contato' };
 const SLUG_DO_PROJETO = { jagerbomb: 'rebot' };  // nomes diferentes do id no endereço
 // outros endereços que também abrem um projeto (/++ e /revista abrem a Revista ++)
@@ -507,18 +509,21 @@ function slugDoProjeto(p) { return SLUG_DO_PROJETO[p.id] || p.id; }
 
 function atualizarEndereco(caminho, titulo) {
   if (titulo) document.title = titulo;
-  if (!caminho || restaurandoHistorico || location.pathname === caminho) return;
+  if (!caminho) return;
+  caminho = BASE + caminho;
+  if (restaurandoHistorico || location.pathname === caminho) return;
   history.pushState(null, '', caminho);
 }
 
 function abrirRota(caminho) {
+  if (caminho.startsWith(BASE)) caminho = caminho.slice(BASE.length);
   const nome = decodeURIComponent(caminho).replace(/^\/+|\/+$/g, '').toLowerCase();
   if (!nome) return mostrarPagina('home');
   if (nome === 'projetos' || nome === 'sobre' || nome === 'contato') return mostrarPagina(nome);
   const p = projetos.find(p => slugDoProjeto(p) === nome || p.id === (APELIDOS[nome] || nome));
   if (p) return abrirProjeto(p.id);
   mostrarPagina('home');  // endereço desconhecido: vai para o início
-  history.replaceState(null, '', '/');
+  history.replaceState(null, '', BASE + '/');
 }
 
 // clique normal num link interno troca de página sem recarregar;
@@ -837,8 +842,8 @@ function renderizarExpandido() {
   const proximo = projetos[(projetoAtualIndex + 1) % total];
   document.getElementById('exp-anterior').textContent = anterior.titulo;
   document.getElementById('exp-proximo').textContent = proximo.titulo;
-  document.getElementById('exp-link-anterior').href = '/' + slugDoProjeto(anterior);
-  document.getElementById('exp-link-proximo').href = '/' + slugDoProjeto(proximo);
+  document.getElementById('exp-link-anterior').href = BASE + '/' + slugDoProjeto(anterior);
+  document.getElementById('exp-link-proximo').href = BASE + '/' + slugDoProjeto(proximo);
 
   // a seção só fica visível depois do mostrarPagina, então o leitor mede o espaço no próximo frame
   requestAnimationFrame(iniciarRevista);
