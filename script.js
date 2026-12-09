@@ -125,7 +125,8 @@ const projetos = [
       { pt: 'Ano', en: 'Year', valor: '2025' },
       { pt: 'Instituição', en: 'School', valor: 'ESPM São Paulo' },
       { pt: 'Créditos', en: 'Credits', valor: 'Dara Mielnik<br>Fernanda Casagrande<br>Gabriela Nacif<br>Juliana Nakashima<br>Sophia Rezende' },
-      { pt: 'Orientação', en: 'Advisor', valor: 'Marise De Chirico' }
+      { pt: 'Orientação', en: 'Advisor', valor: 'Marise De Chirico' },
+      { pt: 'Modelos', en: 'Models', coluna: 1, valor: 'Duda Mendes<br>Giovana Frota<br>Lucas Marcarini' }
     ],
     // reconhecimento: último item do "Sobre o projeto", com a foto quadrada ao lado
     reconhecimentos: [
@@ -688,11 +689,11 @@ function renderizarExpandido() {
     .map(t => `<li>${t.trim().charAt(0).toUpperCase() + t.trim().slice(1)}</li>`)
     .join('');
   document.getElementById('exp-desc').innerHTML = en ? p.descricao_en : p.descricao;
-  // itens alternam entre coluna da esquerda e da direita, cada uma com espaçamento próprio
+  // itens alternam entre coluna da esquerda e da direita (ou vão para a 'coluna' pedida: 0 esquerda, 1 direita)
   const grupo = m => `<div><dt>${en ? m.en : m.pt}</dt><dd>${en && m.valor_en ? m.valor_en : m.valor}</dd></div>`;
   const meta = p.meta || [];
   document.getElementById('exp-meta').innerHTML = [0, 1]
-    .map(col => `<dl>${meta.filter((_, i) => i % 2 === col).map(grupo).join('')}</dl>`)
+    .map(col => `<dl>${meta.filter((m, i) => (m.coluna ?? i % 2) === col).map(grupo).join('')}</dl>`)
     .join('');
   // reconhecimento: foto quadrada ao lado do mesmo "Reconhecimento / Mostra Estudantil ESPM" de antes
   const recs = p.reconhecimentos || [];
