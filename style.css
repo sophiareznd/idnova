@@ -1900,3 +1900,43 @@ body.escuro .cursor-bolinha { mix-blend-mode: normal; }
 /* o "Sophia" da home troca de cor com uma transição suave */
 .home-logo .cor-pri,
 .home-logo .cor-sec { transition: fill 0.25s ease; }
+
+/* "Sobre o projeto" com o mesmo grifo apagado das tags */
+.exp-about-btn,
+body.escuro .exp-about-btn {
+  background: color-mix(in srgb, var(--g-sec, var(--cor-sec)) 45%, transparent);
+  color: color-mix(in srgb, var(--g-pri, var(--cor-pri)) 85%, transparent);
+  border-radius: 0;
+}
+.exp-about-btn:hover,
+body.escuro .exp-about-btn:hover {
+  background: color-mix(in srgb, var(--g-sec, var(--cor-sec)) 75%, transparent);
+  color: var(--g-pri, var(--cor-pri));
+}
+
+/* olhos grifados com a dupla do projeto (o grifo entra junto com o texto) */
+.exp-olho .olho-texto,
+body.escuro .exp-olho .olho-texto {
+  background: var(--g-sec, var(--cor-sec));
+  color: var(--g-pri, var(--cor-pri));
+  padding: 0 0.14em;
+}
+.exp-olho .olho-linha + .olho-linha { margin-top: 2px; }
+
+/* home: fundo na cor secundária bem clarinha, o "Sophia" com sombra chapada e meio torto */
+#home.ativa {
+  position: fixed;
+  inset: 0;
+  background: color-mix(in srgb, var(--cor-sec) 30%, #fff);
+  transition: background 0.3s ease;
+}
+.home-logo {
+  --sombra: color-mix(in srgb, var(--cor-sec) 55%, #2a2a2a);
+  filter: drop-shadow(-6px 7px 0 var(--sombra));
+  transform: translate(4px, 6px) rotate(-3deg);
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), filter 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.home-logo:hover {
+  filter: drop-shadow(-10px 12px 0 var(--sombra));
+  transform: translateY(-6px) rotate(0deg);
+}

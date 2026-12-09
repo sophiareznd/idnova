@@ -480,15 +480,23 @@ const observadorOlhos = new IntersectionObserver(entradas => {
     o.classList.add('visivel');
     // terminada a animação, volta a ser texto corrido (assim ele se ajusta se a janela mudar)
     const linhas = o.querySelectorAll('.olho-linha').length;
-    setTimeout(() => { o.textContent = o.dataset.texto; o.classList.add('pronto'); }, 1200 + linhas * 120 + 100);
+    setTimeout(() => { grifarOlho(o, o.dataset.texto); o.classList.add('pronto'); }, 1200 + linhas * 120 + 100);
   });
 }, { threshold: 0.35 });
+
+// texto corrido do olho, grifado com a dupla do projeto
+function grifarOlho(o, texto) {
+  const grifo = document.createElement('span');
+  grifo.className = 'grifo';
+  grifo.textContent = texto;
+  o.replaceChildren(grifo);
+}
 
 function prepararOlhos() {
   const semAnimacao = matchMedia('(prefers-reduced-motion: reduce)').matches;
   document.querySelectorAll('#exp-imagens .exp-olho:not(.preparado)').forEach(o => {
     o.classList.add('preparado');
-    if (semAnimacao) return;
+    if (semAnimacao) return grifarOlho(o, o.textContent);
     const texto = o.textContent;
     o.dataset.texto = texto;
     // descobre onde o navegador quebra as linhas
@@ -721,8 +729,8 @@ function renderizarExpandido() {
   grifoTitulo.className = 'grifo';
   grifoTitulo.textContent = p.titulo;
   tituloEl.appendChild(grifoTitulo);
-  pintarComPar(tituloEl, parDoProjeto(p));
-  pintarComPar(document.getElementById('exp-tags'), parDoProjeto(p));
+  // a dupla do projeto vale para a página inteira: título, tags, "Sobre o projeto" e olhos
+  pintarComPar(document.getElementById('projeto-expandido'), parDoProjeto(p));
   document.getElementById('exp-subtitulo').textContent = en ? p.subtitulo_en : p.subtitulo;
   document.getElementById('exp-tags').innerHTML = (en ? p.areas_en : p.areas)
     .split(',')
@@ -1525,14 +1533,16 @@ document.querySelectorAll('a.projeto-card').forEach(card => {
 // home: passar o mouse no "Sophia" troca a dupla de cores dele (só dele; o S do menu fica como está)
 (function () {
   const logo = document.querySelector('.home-logo');
+  const home = document.getElementById('home');
   if (!logo) return;
   let atual = PARES.indexOf(PAR_DA_VISITA);
   logo.addEventListener('mouseenter', () => {
     let i = Math.floor(Math.random() * (PARES.length - 1));
     if (i >= atual) i++;  // sempre uma dupla diferente da que está na tela
     atual = i;
-    logo.style.setProperty('--cor-pri', PARES[i][0]);
-    logo.style.setProperty('--cor-sec', PARES[i][1]);
+    // as cores ficam na home inteira: o fundo clarinho acompanha o logo
+    home.style.setProperty('--cor-pri', PARES[i][0]);
+    home.style.setProperty('--cor-sec', PARES[i][1]);
   });
 })();
 
