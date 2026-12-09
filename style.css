@@ -1878,3 +1878,25 @@ body.escuro .exp-tags li {
   width: min(56vw, 620px);
   height: auto;
 }
+
+/* cursor da nova identidade: bolinha na cor principal com contorno na secundária */
+.cursor-bolinha {
+  box-sizing: border-box;
+  width: 14px;
+  height: 14px;
+  margin: -7px 0 0 -7px;
+  background: var(--cor-pri);
+  border: 2px solid var(--cor-sec);
+  mix-blend-mode: normal;
+}
+body.escuro .cursor-bolinha { mix-blend-mode: normal; }
+.cursor-bolinha.sobre-link {
+  width: 26px;
+  height: 26px;
+  margin: -13px 0 0 -13px;
+  border-width: 3px;
+}
+
+/* o "Sophia" da home troca de cor com uma transição suave */
+.home-logo .cor-pri,
+.home-logo .cor-sec { transition: fill 0.25s ease; }

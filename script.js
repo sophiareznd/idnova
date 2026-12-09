@@ -1467,18 +1467,9 @@ addEventListener('resize', () => { if (document.getElementById('contato').classL
 
 /* ── CURSOR ── um círculo rosa substitui a seta do mouse e a persegue (com atraso suave) */
 // projetos em que o cursor vira um desenho (os desenhos estão no index.html)
-const CURSOR_DO_PROJETO = {
-  maismais: 'modo-mais',       // o "+" da revista
-  seposicione: 'modo-forma',   // as formas
-  cosmo: 'modo-chuva',         // o guarda-chuvinha do drinque
-  sinapse: 'modo-estrela',     // a estrela
-  jagerbomb: 'modo-cobra',     // a cobra do REBOT (dentro da página o id ainda é jagerbomb)
-  rebot: 'modo-cobra',         // ... e no card o endereço é /rebot
-  mecontaram: 'modo-roxo',     // bolinha roxo-claro do Me Contaram
-  kitkat: 'modo-vermelho',     // bolinha vermelha do KitKat
-  anjos: 'modo-pata',          // patinha de gato azul
-  ama: 'modo-azul-ama'         // bolinha no azul da AMA
-};
+// nova identidade: o cursor é sempre a bolinha com contorno, nas cores da dupla sorteada
+// (os desenhos de cada projeto e o coração do Sobre mim ficaram só no site principal)
+const CURSOR_DO_PROJETO = {};
 (function () {
   const bolinha = document.getElementById('cursor-bolinha');
   if (!bolinha || !matchMedia('(hover: hover) and (pointer: fine)').matches) return;
@@ -1497,7 +1488,7 @@ const CURSOR_DO_PROJETO = {
     const dentro = document.getElementById('projeto-expandido').classList.contains('ativa') && projetos[projetoAtualIndex].id;
     const projeto = card ? card.getAttribute('href').slice(1) : (dentro || '');
     // em cima da foto do Sobre mim a bolinha vira um coração
-    const modoAtual = alvo.closest('.sobre-foto') ? 'modo-coracao' : CURSOR_DO_PROJETO[projeto];
+    const modoAtual = CURSOR_DO_PROJETO[projeto];
     new Set([...Object.values(CURSOR_DO_PROJETO), 'modo-coracao']).forEach(modo => bolinha.classList.toggle(modo, modo === modoAtual));
   }, { passive: true });
   document.documentElement.addEventListener('mouseleave', () => bolinha.classList.remove('ativa'));
@@ -1530,3 +1521,31 @@ document.querySelectorAll('a.projeto-card').forEach(card => {
   titulo.innerHTML = `<span class="grifo">${titulo.innerHTML}</span>`;
   pintarComPar(card, parDoProjeto(p));
 });
+
+// home: passar o mouse no "Sophia" troca a dupla de cores dele (só dele; o S do menu fica como está)
+(function () {
+  const logo = document.querySelector('.home-logo');
+  if (!logo) return;
+  let atual = PARES.indexOf(PAR_DA_VISITA);
+  logo.addEventListener('mouseenter', () => {
+    let i = Math.floor(Math.random() * (PARES.length - 1));
+    if (i >= atual) i++;  // sempre uma dupla diferente da que está na tela
+    atual = i;
+    logo.style.setProperty('--cor-pri', PARES[i][0]);
+    logo.style.setProperty('--cor-sec', PARES[i][1]);
+  });
+})();
+
+// favicon: o S com contorno, nas cores da dupla sorteada desta visita
+(function () {
+  const s = document.querySelector('nav .logo-s');
+  const link = document.querySelector('link[rel="icon"][type="image/svg+xml"]');
+  if (!s || !link) return;
+  const [, , w, h] = s.getAttribute('viewBox').split(/[ ,]+/).map(Number);
+  const lado = Math.max(w, h);
+  const desenho = s.innerHTML
+    .replaceAll('class="cor-pri"', `fill="${PAR_DA_VISITA[0]}"`)
+    .replaceAll('class="cor-sec"', `fill="${PAR_DA_VISITA[1]}"`);
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${-(lado - w) / 2} ${-(lado - h) / 2} ${lado} ${lado}">${desenho}</svg>`;
+  link.href = 'data:image/svg+xml,' + encodeURIComponent(svg);
+})();
