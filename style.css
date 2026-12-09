@@ -441,7 +441,7 @@ body:has(#projeto-expandido.ativa) #rodape {
   .projetos-lista {
     display: block;
     position: relative;
-    height: calc(308.132cqw + 951px);  /* termina no texto do AMA (último card); os px somam os respiros de 140px e os textos */
+    height: calc(308.132cqw + 871px);  /* termina no texto do AMA (último card); os px somam os respiros de 140px e os textos */
   }
   .projeto-card {
     position: absolute;
@@ -449,14 +449,14 @@ body:has(#projeto-expandido.ativa) #rodape {
   /*                                left        top          largura */
   .projeto-card:nth-child(1) { left: 0;       top: 0;                       width: 63.6cqw; } /* Revista ++ */
   .projeto-card:nth-child(2) { left: 63cqw;   top: 40cqw;                   width: 37cqw;   } /* Cosmo */
-  .projeto-card:nth-child(3) { left: 0;       top: calc(77cqw + 206px);     width: 59cqw;   } /* Me Contaram (grande): 140px abaixo do texto da Cosmo */
-  .projeto-card:nth-child(4) { left: 61cqw;   top: calc(93.6cqw + 206px);   width: 39cqw;   } /* KitKat */
-  .projeto-card:nth-child(5) { left: 0;       top: calc(134.5cqw + 257px);  width: 62cqw;   } /* Sinapse, em cima do Emilie */
-  .projeto-card:nth-child(6) { left: 0;       top: calc(153.875cqw + 463px); width: 84.2cqw; } /* Emilie: 140px abaixo do texto do Sinapse */
-  .projeto-card:nth-child(7) { left: 49.9cqw; top: calc(209.775cqw + 596px); width: 50.1cqw; } /* REBOT */
-  .projeto-card:nth-child(9) { left: 17cqw;   top: calc(243.175cqw + 802px); width: 35.4cqw; } /* SePosicione: 140px abaixo do texto do REBOT */
-  .projeto-card:nth-child(8) { left: 55.7cqw; top: calc(243.175cqw + 802px); width: 35.4cqw; } /* Anjos e Fadas */
-  .projeto-card:nth-child(10) { left: 0;      top: calc(280.275cqw + 863px); width: 39cqw;   } /* AMA: último, alinhado à esquerda, 140px abaixo do texto do Anjos e Fadas */
+  .projeto-card:nth-child(3) { left: 0;       top: calc(77cqw + 126px);     width: 59cqw;   } /* Me Contaram (grande): 60px abaixo do texto da Cosmo */
+  .projeto-card:nth-child(4) { left: 61cqw;   top: calc(93.6cqw + 126px);   width: 39cqw;   } /* KitKat */
+  .projeto-card:nth-child(5) { left: 0;       top: calc(134.5cqw + 177px);  width: 62cqw;   } /* Sinapse, em cima do Emilie */
+  .projeto-card:nth-child(6) { left: 0;       top: calc(153.875cqw + 383px); width: 84.2cqw; } /* Emilie: 140px abaixo do texto do Sinapse */
+  .projeto-card:nth-child(7) { left: 49.9cqw; top: calc(209.775cqw + 516px); width: 50.1cqw; } /* REBOT */
+  .projeto-card:nth-child(9) { left: 17cqw;   top: calc(243.175cqw + 722px); width: 35.4cqw; } /* SePosicione: 140px abaixo do texto do REBOT */
+  .projeto-card:nth-child(8) { left: 55.7cqw; top: calc(243.175cqw + 722px); width: 35.4cqw; } /* Anjos e Fadas */
+  .projeto-card:nth-child(10) { left: 0;      top: calc(280.275cqw + 783px); width: 39cqw;   } /* AMA: último, alinhado à esquerda, 140px abaixo do texto do Anjos e Fadas */
 }
 
 .projeto-card img,
