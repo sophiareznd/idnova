@@ -1434,7 +1434,11 @@ const CURSOR_DO_PROJETO = {
   cosmo: 'modo-chuva',         // o guarda-chuvinha do drinque
   sinapse: 'modo-estrela',     // a estrela
   jagerbomb: 'modo-cobra',     // a cobra do REBOT (dentro da página o id ainda é jagerbomb)
-  rebot: 'modo-cobra'          // ... e no card o endereço é /rebot
+  rebot: 'modo-cobra',         // ... e no card o endereço é /rebot
+  mecontaram: 'modo-roxo',     // bolinha roxo-claro do Me Contaram
+  kitkat: 'modo-vermelho',     // bolinha vermelha do KitKat
+  anjos: 'modo-pata',          // patinha de gato azul
+  ama: 'modo-azul-ama'         // bolinha no azul da AMA
 };
 (function () {
   const bolinha = document.getElementById('cursor-bolinha');
