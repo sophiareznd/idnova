@@ -1933,11 +1933,21 @@ body.escuro .exp-olho .olho-texto {
 }
 .home-logo {
   --sombra: color-mix(in srgb, var(--cor-sec) 55%, #2a2a2a);
-  filter: drop-shadow(-6px 7px 0 var(--sombra));
-  transform: translate(4px, 6px) rotate(-3deg);
-  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), filter 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  position: relative;
+  z-index: 1;  /* por cima das capas */
+  filter: drop-shadow(-3px 4px 3px var(--sombra));
+  /* entorta para um lado e para o outro, sem parar */
+  animation: sophia-balanca 3.2s ease-in-out infinite alternate;
+  transition: translate 0.45s cubic-bezier(0.22, 1, 0.36, 1), filter 0.45s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .home-logo:hover {
-  filter: drop-shadow(-10px 12px 0 var(--sombra));
-  transform: translateY(-6px) rotate(0deg);
+  filter: drop-shadow(-5px 7px 4px var(--sombra));
+  translate: 0 -6px;
+}
+@keyframes sophia-balanca {
+  from { rotate: -3deg; }
+  to   { rotate: 3deg; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .home-logo { animation: none; rotate: -2deg; }
 }

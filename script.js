@@ -16,7 +16,8 @@ window.addEventListener('scroll', () => {
 // HOME: imagens da pasta Capas_Home empilhadas na tela inteira. Quem abre o site vê a primeira;
 // mexer o mouse para a direita e para baixo vai avançando pelas imagens, em ordem,
 // até a última no canto de baixo à direita. No celular, arrastar o dedo faz o mesmo.
-const HOME_IMAGENS = [1, 2, 3, 4, 5, 6, 7, 8, 9].map(n => `imagens/home/home-${n}.jpg?v=4`);
+// nova identidade: as capas da pasta "capa" (Prancheta 2 a 9)
+const HOME_IMAGENS = [2, 3, 4, 5, 6, 7, 8, 9].map(n => `imagens/home-idnova/capa-${n}.jpg`);
 // cor do S e do menu em cada imagem: 1 amarela, 2 revista, 3 metrô, 4 KitKat, 5 REBOT,
 // 6 AMA, 7 Emilie, 8 Me Contaram, 9 Cosmo
 const HOME_CORES = ['#111111', '#E6D934', '#FF3600', '#E53030', '#E0261B', '#FF9843', '#E51381', '#C3A6FF', '#B0105F'];
@@ -106,7 +107,7 @@ function iniciarHome() {
   mostrarImagemHome(0); // toda vez que a home aparece, começa pela primeira
   homeMouseInicio = null;
   homeMouseLiberado = false;
-  corDoMenu(HOME_CORES[homeAtual]);
+  corDoMenu(NAV_COR_PADRAO);
 }
 
 function mostrarImagemHome(i) {
@@ -117,7 +118,6 @@ function mostrarImagemHome(i) {
   homeEls[homeAtual].classList.remove('visivel');
   homeEls[i].classList.add('visivel');
   homeAtual = i;
-  corDoMenu(HOME_CORES[i]);
 }
 
 function mostrarPagina(id) {
@@ -127,7 +127,7 @@ function mostrarPagina(id) {
   if (id !== 'projeto-expandido') atualizarEndereco(ROTA_DA_PAGINA[id], TITULO_SITE);
   if (id === 'home') {
     document.body.classList.add('home-ativa');
-    corDoMenu(NAV_COR_PADRAO);  // nova identidade: a home é só o logo (as capas ficaram no site principal)
+    iniciarHome();  // capas no fundo, trocando com o mouse (como na primeira versão)
   } else {
     document.body.classList.remove('home-ativa');
     corDoMenu(NAV_COR_PADRAO);  // o menu é grifado, então aparece em qualquer fundo (inclusive no Contato)
