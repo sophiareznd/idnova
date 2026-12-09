@@ -1885,9 +1885,10 @@ body.escuro .exp-tags li {
   width: 14px;
   height: 14px;
   margin: -7px 0 0 -7px;
-  background: var(--cor-pri);
-  border: 2px solid var(--cor-sec);
+  background: var(--cursor-pri, var(--cor-pri));
+  border: 2px solid var(--cursor-sec, var(--cor-sec));
   mix-blend-mode: normal;
+  transition: opacity 0.3s ease, width 0.3s ease, height 0.3s ease, margin 0.3s ease, background 0.2s ease, border-color 0.2s ease, border-width 0.3s ease;
 }
 body.escuro .cursor-bolinha { mix-blend-mode: normal; }
 .cursor-bolinha.sobre-link {
