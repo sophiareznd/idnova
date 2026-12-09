@@ -20,7 +20,34 @@ const HOME_IMAGENS = [1, 2, 3, 4, 5, 6, 7, 8, 9].map(n => `imagens/home/home-${n
 // cor do S e do menu em cada imagem: 1 amarela, 2 revista, 3 metrô, 4 KitKat, 5 REBOT,
 // 6 AMA, 7 Emilie, 8 Me Contaram, 9 Cosmo
 const HOME_CORES = ['#111111', '#E6D934', '#FF3600', '#E53030', '#E0261B', '#FF9843', '#E51381', '#C3A6FF', '#B0105F'];
-const NAV_COR_PADRAO = '#FF568D';
+// ── NOVA IDENTIDADE (idnova) ──
+// duplas de cores do logo: [principal (o "Sophia"), secundária (o contorno)].
+// A cada visita o site sorteia uma dupla, sempre diferente da anterior, e pinta com ela
+// o S do menu, o "Sophia" do Sobre mim, o logo da home e o fundo do Contato.
+const PARES = [
+  ['#FF568D', '#FFFB7B'],
+  ['#721436', '#A1F8FF'],
+  ['#FF4040', '#FFC0D2'],
+  ['#5543FF', '#A3FF4A'],
+  ['#DC7DFF', '#A3EFDB']
+];
+const PAR_DA_VISITA = (() => {
+  let anterior = -1;
+  try { anterior = Number(localStorage.getItem('idnova-par') ?? -1); } catch (e) {}
+  let i = Math.floor(Math.random() * (PARES.length - 1));
+  if (i >= anterior && anterior >= 0) i++;  // pula a dupla da última visita
+  try { localStorage.setItem('idnova-par', i); } catch (e) {}
+  return PARES[i];
+})();
+document.documentElement.style.setProperty('--cor-pri', PAR_DA_VISITA[0]);
+document.documentElement.style.setProperty('--cor-sec', PAR_DA_VISITA[1]);
+// cada projeto tem a sua dupla no grifo do título e das tags (uma diferente da outra, em sequência)
+function parDoProjeto(p) { return PARES[projetos.indexOf(p) % PARES.length]; }
+function pintarComPar(el, par) {
+  el.style.setProperty('--g-pri', par[0]);
+  el.style.setProperty('--g-sec', par[1]);
+}
+const NAV_COR_PADRAO = PAR_DA_VISITA[0];
 
 function corDoMenu(cor) {
   document.querySelector('nav').style.setProperty('--nav-cor', cor);
@@ -100,10 +127,10 @@ function mostrarPagina(id) {
   if (id !== 'projeto-expandido') atualizarEndereco(ROTA_DA_PAGINA[id], TITULO_SITE);
   if (id === 'home') {
     document.body.classList.add('home-ativa');
-    iniciarHome();
+    corDoMenu(NAV_COR_PADRAO);  // nova identidade: a home é só o logo (as capas ficaram no site principal)
   } else {
     document.body.classList.remove('home-ativa');
-    corDoMenu(id === 'contato' ? '#fff' : NAV_COR_PADRAO);  // no Contato (fundo rosa) o menu fica branco
+    corDoMenu(NAV_COR_PADRAO);  // o menu é grifado, então aparece em qualquer fundo (inclusive no Contato)
   }
   // currículo só aparece quando pedem (palavra "Currículo"); trocar de aba guarda
   cvIr('escondido');
@@ -688,7 +715,14 @@ function renderizarExpandido() {
   const p = projetos[projetoAtualIndex];
   const en = idioma === 'en';
 
-  document.getElementById('exp-titulo').textContent = p.titulo;
+  const tituloEl = document.getElementById('exp-titulo');
+  tituloEl.innerHTML = '';
+  const grifoTitulo = document.createElement('span');
+  grifoTitulo.className = 'grifo';
+  grifoTitulo.textContent = p.titulo;
+  tituloEl.appendChild(grifoTitulo);
+  pintarComPar(tituloEl, parDoProjeto(p));
+  pintarComPar(document.getElementById('exp-tags'), parDoProjeto(p));
   document.getElementById('exp-subtitulo').textContent = en ? p.subtitulo_en : p.subtitulo;
   document.getElementById('exp-tags').innerHTML = (en ? p.areas_en : p.areas)
     .split(',')
@@ -1486,3 +1520,13 @@ atualizarBotaoModo();
   abrirRota(location.pathname);
   restaurandoHistorico = false;
 })();
+
+// títulos dos cards da aba Projetos grifados com a dupla de cada projeto
+document.querySelectorAll('a.projeto-card').forEach(card => {
+  const nome = card.getAttribute('href').split('/').pop();
+  const p = projetos.find(p => slugDoProjeto(p) === nome || p.id === nome);
+  const titulo = card.querySelector('.card-titulo');
+  if (!p || !titulo) return;
+  titulo.innerHTML = `<span class="grifo">${titulo.innerHTML}</span>`;
+  pintarComPar(card, parDoProjeto(p));
+});

@@ -161,8 +161,7 @@ body.escuro .modo-btn .icone-sol { display: block; }
   top: 96px;
   width: 582px;
   height: auto;
-  fill: #FF568D;
-  opacity: 0.35;
+  opacity: 1;  /* nova identidade: o logo nas cores da dupla sorteada */
   pointer-events: none;
 }
 
@@ -1358,7 +1357,7 @@ html.lenis, html.lenis body { height: auto; }
 /* ── CONTATO ──
    Página rosa com um cartão de cantos arredondados no meio (branco no modo claro,
    escuro no modo noturno); a mensagem é uma frase com lacunas. */
-body:has(#contato.ativa) { background-color: #FF568D; }
+body:has(#contato.ativa) { background-color: var(--cor-pri); }
 
 #contato.ativa {
   display: flex;
@@ -1406,7 +1405,7 @@ body.escuro .contato-cartao {
   max-width: 100%;
   padding: 0 6px;
   margin: 0 3px;
-  color: #FF568D;
+  color: var(--cor-pri);
   background: none;
   border: none;
   border-bottom: 2px solid var(--linha);
@@ -1417,8 +1416,8 @@ body.escuro .contato-cartao {
 }
 
 .lacuna::placeholder { color: var(--exemplo); opacity: 1; }
-.lacuna:focus { border-bottom-color: #FF568D; }
-.lacuna.faltando { border-bottom-color: #FF568D; border-bottom-style: dashed; }
+.lacuna:focus { border-bottom-color: var(--cor-pri); }
+.lacuna.faltando { border-bottom-color: var(--cor-pri); border-bottom-style: dashed; }
 
 /* medidor invisível que calcula a largura de cada lacuna */
 .lacuna-medidor {
@@ -1447,8 +1446,8 @@ body.escuro .contato-cartao {
   top: 50%;
   width: 7px;
   height: 7px;
-  border-right: 2px solid #FF568D;
-  border-bottom: 2px solid #FF568D;
+  border-right: 2px solid var(--cor-pri);
+  border-bottom: 2px solid var(--cor-pri);
   transform: translateY(-70%) rotate(45deg);
   pointer-events: none;
 }
@@ -1486,7 +1485,7 @@ body.escuro .contato-cartao {
   resize: vertical;
 }
 
-.contato-detalhes:focus { border-color: #FF568D; }
+.contato-detalhes:focus { border-color: var(--cor-pri); }
 .contato-detalhes::placeholder { color: var(--apagado); }
 .contato-detalhes[hidden],
 .contato-mais[hidden] { display: none; }
@@ -1507,13 +1506,13 @@ body.escuro .contato-cartao {
   text-transform: uppercase;
   color: var(--texto);
   background: none;
-  border: 2px solid #FF568D;
+  border: 2px solid var(--cor-pri);
   border-radius: 999px;
   cursor: pointer;
   transition: background 0.2s ease, color 0.2s ease;
 }
 
-.contato-enviar:hover { background: #FF568D; color: #fff; }
+.contato-enviar:hover { background: var(--cor-pri); color: #fff; }
 
 /* Behance e LinkedIn: botões redondos com o logo, ao lado do "Enviar mensagem" */
 .contato-rede {
@@ -1523,17 +1522,17 @@ body.escuro .contato-cartao {
   width: 42px;
   height: 42px;
   color: var(--texto);
-  border: 2px solid #FF568D;
+  border: 2px solid var(--cor-pri);
   border-radius: 50%;
   transition: background 0.2s ease, color 0.2s ease;
 }
 .contato-rede svg { width: 18px; height: 18px; fill: currentColor; }
-.contato-rede:hover { background: #FF568D; color: #fff; }
+.contato-rede:hover { background: var(--cor-pri); color: #fff; }
 .contato-aviso:empty { display: none; }
 
 .contato-aviso {
   font-size: 13px;
-  color: #FF568D;
+  color: var(--cor-pri);
 }
 
 .contato-direto {
@@ -1543,7 +1542,7 @@ body.escuro .contato-cartao {
 }
 
 .contato-direto a { color: var(--texto); }
-.contato-direto a:hover { color: #FF568D; }
+.contato-direto a:hover { color: var(--cor-pri); }
 
 /* telas menores: o cartão ganha mais largura para a frase caber */
 @media (max-width: 1100px) {
@@ -1837,3 +1836,45 @@ html.cursor-proprio .robo3d input[type=range] { cursor: pointer !important; }
   .robo3d { aspect-ratio: 4 / 5; }
 }
 
+
+/* ── NOVA IDENTIDADE (idnova) ──
+   --cor-pri / --cor-sec: dupla sorteada a cada visita (script.js).
+   --g-pri / --g-sec: dupla de cada projeto, no grifo do título e das tags. */
+:root { --cor-pri: #FF568D; --cor-sec: #FFFB7B; }
+.cor-pri { fill: var(--cor-pri); }
+.cor-sec { fill: var(--cor-sec); }
+
+/* S do menu: o S com contorno do logo */
+nav .logo svg.logo-s { height: 36px; }
+
+/* grifo: texto na cor principal sobre um bloco da cor secundária (como marca-texto) */
+.grifo,
+nav ul li a {
+  background: var(--g-sec, var(--cor-sec));
+  color: var(--g-pri, var(--cor-pri));
+  padding: 0 0.14em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+nav ul li a { color: var(--cor-pri); background: var(--cor-sec); }
+.projeto-card:hover .card-titulo { color: inherit; }
+
+/* tags de gênero: o mesmo grifo, mais apagado */
+.exp-tags li,
+body.escuro .exp-tags li {
+  background: color-mix(in srgb, var(--g-sec, var(--cor-sec)) 45%, transparent);
+  color: color-mix(in srgb, var(--g-pri, var(--cor-pri)) 75%, transparent);
+  border-radius: 0;
+}
+
+/* home: fundo branco e só o logo no centro */
+#home.ativa {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+}
+.home-logo {
+  width: min(56vw, 620px);
+  height: auto;
+}
