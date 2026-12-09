@@ -315,8 +315,8 @@ const projetos = [
       'imagens/projetos/rebot/video-faixa-logo.mp4',                 // faixa 1920x330 com o logo animado
       'imagens/projetos/rebot/rebot-posters-parede.jpg',             // pôsteres
       // o robô em 3D, num painel horizontal, com a barra que monta e explode (rebot3d.js)
-      { robo3d: 'imagens/projetos/rebot/rebot.glb', largura: 60, legenda: 'Arraste para girar, role para dar zoom e use a barra para explodir o robô', legenda_en: 'Drag to rotate, scroll to zoom, and use the slider to explode the robot',
-        legenda_toque: 'Arraste para girar, use dois dedos para dar zoom e a barra para explodir o robô', legenda_toque_en: 'Drag to rotate, pinch to zoom, and use the slider to explode the robot' },
+      { robo3d: 'imagens/projetos/rebot/rebot.glb', largura: 60, legenda: 'Arraste para girar,\nrole para dar zoom\ne use a barra para explodir o robô', legenda_en: 'Drag to rotate,\nscroll to zoom,\nand use the slider to explode\u00A0the\u00A0robot',
+        legenda_toque: 'Arraste para girar,\nuse dois dedos para dar zoom\ne a barra para explodir o robô', legenda_toque_en: 'Drag to rotate,\npinch to zoom,\nand use the slider to explode\u00A0the\u00A0robot' },
       { src: 'imagens/projetos/rebot/rebot-02.jpg', largura: 50 },     // símbolo
       'imagens/projetos/rebot/video-paleta.mp4',                     // cores
       { par: ['imagens/projetos/rebot/rebot-04.jpg', 'imagens/projetos/rebot/rebot-05.jpg', 'imagens/projetos/rebot/rebot-03.jpg'], largura: 100 },  // caneca, chaveiro, notebook
@@ -736,7 +736,7 @@ function renderizarExpandido() {
         const bloco = document.createElement('div');
         bloco.className = 'exp-com-legenda';
         const texto = document.createElement('p');
-        texto.className = 'exp-legenda';
+        texto.className = 'exp-legenda exp-legenda-robo';
         const toque = matchMedia('(pointer: coarse)').matches && item.legenda_toque;  // no celular o zoom é com dois dedos
         texto.textContent = toque ? (en && item.legenda_toque_en ? item.legenda_toque_en : item.legenda_toque) : legenda;
         bloco.append(linhaRobo, texto);
